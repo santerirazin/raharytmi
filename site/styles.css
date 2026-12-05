@@ -962,8 +962,8 @@ th:nth-child(4) {
   --ink:#2b2418;
   --muted:#817458;
   --line:#f0dfb8;
-  --blue:#e49a0b;
-  --blue-dark:#bd7100;
+  --blue:#8d5800;
+  --blue-dark:#704600;
   --surface:#fffefa;
   --shadow:0 12px 40px rgba(145,91,5,.09);
 }
@@ -1013,7 +1013,7 @@ body {
 }
 .count-pill,.empty-icon {
   background:#fff0c7;
-  color:#9a6300;
+  color:#754600;
 }
 .progress-fill {
   background:linear-gradient(90deg,#ffd34f,#e89308);

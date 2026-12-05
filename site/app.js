@@ -13,8 +13,12 @@
   Object.assign(TEXTS.en, { deleteCategory: "Delete category" });
   Object.assign(TEXTS.fi, { deleteCategory: "Poista luokka" });
   Object.assign(TEXTS.sv, { deleteCategory: "Ta bort kategori" });
+  Object.assign(TEXTS.en, { categoryGroceries:"Groceries", categoryTransport:"Transport", categoryHousing:"Housing", categoryDining:"Dining", categoryHealth:"Health", categoryEntertainment:"Entertainment", categoryClothing:"Clothing", categorySubscriptions:"Subscriptions", categorySalary:"Salary", categoryOther:"Other", oneTransaction:"{count} transaction", mainNavigation:"Main navigation", invalidCredentials:"Email or password is incorrect.", invalidEmail:"Enter a valid email address.", emailUnconfirmed:"Confirm your email address before signing in.", emailRegistered:"An account with this email already exists.", weakPassword:"Choose a password with at least 8 characters.", networkError:"Could not connect. Check your internet connection and try again.", authFailed:"Could not complete the request.", categorySaveFailed:"Could not save this category.", goalSaveFailed:"Could not save this savings goal.", goalUpdateFailed:"Could not update this savings goal.", deleteFailed:"Could not delete this item.", invalidBackup:"This file is not a supported local backup." });
+  Object.assign(TEXTS.fi, { categoryGroceries:"Ruokaostokset", categoryTransport:"Liikenne", categoryHousing:"Asuminen", categoryDining:"Ravintolat", categoryHealth:"Terveys", categoryEntertainment:"Viihde", categoryClothing:"Vaatteet", categorySubscriptions:"Tilaukset", categorySalary:"Palkka", categoryOther:"Muut", oneTransaction:"{count} tapahtuma", mainNavigation:"Päävalikko", invalidCredentials:"Sähköposti tai salasana on väärä.", invalidEmail:"Anna kelvollinen sähköpostiosoite.", emailUnconfirmed:"Vahvista sähköpostiosoitteesi ennen sisäänkirjautumista.", emailRegistered:"Tällä sähköpostiosoitteella on jo tili.", weakPassword:"Valitse vähintään 8 merkkiä pitkä salasana.", networkError:"Yhteyttä ei saatu. Tarkista internetyhteys ja yritä uudelleen.", authFailed:"Pyyntöä ei voitu käsitellä.", categorySaveFailed:"Luokan tallentaminen epäonnistui.", goalSaveFailed:"Säästötavoitteen tallentaminen epäonnistui.", goalUpdateFailed:"Säästötavoitteen päivittäminen epäonnistui.", deleteFailed:"Kohteen poistaminen epäonnistui.", invalidBackup:"Tiedosto ei ole tuettu paikallinen varmuuskopio." });
+  Object.assign(TEXTS.sv, { categoryGroceries:"Matvaror", categoryTransport:"Transport", categoryHousing:"Boende", categoryDining:"Restaurang", categoryHealth:"Hälsa", categoryEntertainment:"Nöjen", categoryClothing:"Kläder", categorySubscriptions:"Abonnemang", categorySalary:"Lön", categoryOther:"Övrigt", oneTransaction:"{count} transaktion", mainNavigation:"Huvudmeny", invalidCredentials:"E-postadressen eller lösenordet är fel.", invalidEmail:"Ange en giltig e-postadress.", emailUnconfirmed:"Bekräfta din e-postadress innan du loggar in.", emailRegistered:"Det finns redan ett konto med den här e-postadressen.", weakPassword:"Välj ett lösenord med minst 8 tecken.", networkError:"Det gick inte att ansluta. Kontrollera internetanslutningen och försök igen.", authFailed:"Det gick inte att genomföra begäran.", categorySaveFailed:"Det gick inte att spara kategorin.", goalSaveFailed:"Det gick inte att spara sparmålet.", goalUpdateFailed:"Det gick inte att uppdatera sparmålet.", deleteFailed:"Det gick inte att ta bort objektet.", invalidBackup:"Filen är inte en lokal säkerhetskopia som stöds." });
   const LANGUAGE_KEY = "raharytmi-language";
-  let language = localStorage.getItem(LANGUAGE_KEY) || (navigator.language.startsWith("fi") ? "fi" : navigator.language.startsWith("sv") ? "sv" : "en");
+  const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+  let language = TEXTS[savedLanguage] ? savedLanguage : (navigator.language.startsWith("fi") ? "fi" : navigator.language.startsWith("sv") ? "sv" : "en");
   const LOCALES = { en: "en-GB", fi: "fi-FI", sv: "sv-SE" };
   const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), TEXTS[language]?.[key] || TEXTS.en[key] || key);
 
@@ -39,8 +43,32 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char]));
   const formatMoney = (value) => new Intl.NumberFormat(LOCALES[language], {
-    minimumFractionDigits: 2, maximumFractionDigits: 2
+    style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2
   }).format(Number(value || 0));
+  const formatDate = (value) => {
+    const [year, month, day] = String(value).split("-").map(Number);
+    if (!year || !month || !day) return value;
+    return new Intl.DateTimeFormat(LOCALES[language], { day: "numeric", month: "short", year: "numeric" }).format(new Date(year, month - 1, day));
+  };
+  const CATEGORY_KEYS = { Groceries:"categoryGroceries", Transport:"categoryTransport", Housing:"categoryHousing", Dining:"categoryDining", Health:"categoryHealth", Entertainment:"categoryEntertainment", Clothing:"categoryClothing", Subscriptions:"categorySubscriptions", Salary:"categorySalary", Other:"categoryOther" };
+  function displayCategoryName(name) {
+    const key = CATEGORY_KEYS[name];
+    if (key) return t(key);
+    for (const translationKey of Object.values(CATEGORY_KEYS)) {
+      if (name === TEXTS.fi[translationKey] || name === TEXTS.sv[translationKey]) return t(translationKey);
+    }
+    return name;
+  }
+  function friendlyError(error, fallbackKey) {
+    const message = String(error?.message || "").toLowerCase();
+    if (/invalid login credentials|invalid email or password/.test(message)) return t("invalidCredentials");
+    if (/invalid email|email address.*invalid/.test(message)) return t("invalidEmail");
+    if (/email not confirmed|email address not confirmed/.test(message)) return t("emailUnconfirmed");
+    if (/already registered|user already exists|already been registered/.test(message)) return t("emailRegistered");
+    if (/password.*(at least|characters|weak)|weak password/.test(message)) return t("weakPassword");
+    if (/failed to fetch|network|fetch error/.test(message)) return t("networkError");
+    return t(fallbackKey);
+  }
   const dateToISO = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const todayISO = () => dateToISO(new Date());
   const monthStartISO = () => {
@@ -55,6 +83,7 @@
     document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = t(element.dataset.i18n); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { element.placeholder = t(element.dataset.i18nPlaceholder); });
     document.querySelectorAll("[data-i18n-aria]").forEach((element) => { element.setAttribute("aria-label", t(element.dataset.i18nAria)); });
+    document.querySelectorAll("[data-i18n-title]").forEach((element) => { element.title = t(element.dataset.i18nTitle); });
     document.querySelectorAll(".language-select").forEach((select) => { select.value = language; select.setAttribute("aria-label", t("language")); });
     setAuthMode(authView.dataset.mode || "signin");
     setTab(activeTab);
@@ -119,7 +148,7 @@
       await seedDefaultCategories();
       await refreshAll();
     } catch (error) {
-      showMessage(error.message || t("couldNotLoad"), "error");
+      showMessage(friendlyError(error, "couldNotLoad"), "error");
     }
   }
 
@@ -157,7 +186,8 @@
   function populateCategorySelect() {
     const select = $("#tx-category");
     const previous = select.value;
-    select.innerHTML = categories.map((item) => `<option value="${escapeHtml(item.name)}">${escapeHtml(item.name)}</option>`).join("");
+    const ordered = [...categories].sort((a, b) => displayCategoryName(a.name).localeCompare(displayCategoryName(b.name), LOCALES[language]));
+    select.innerHTML = ordered.map((item) => `<option value="${escapeHtml(item.name)}">${escapeHtml(displayCategoryName(item.name))}</option>`).join("");
     if (categories.some((item) => item.name === previous)) select.value = previous;
   }
 
@@ -179,9 +209,9 @@
       const income = tx.kind === "Income";
       const signed = urls[index];
       return `<tr>
-        <td>${escapeHtml(tx.transaction_date)}</td>
+        <td>${escapeHtml(formatDate(tx.transaction_date))}</td>
         <td><span class="kind-pill ${income ? "income" : "expense"}">${income ? t("kindIncome") : t("kindExpense")}</span></td>
-        <td>${escapeHtml(tx.category)}</td>
+        <td>${escapeHtml(displayCategoryName(tx.category))}</td>
         <td class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</td>
         <td>${escapeHtml(tx.note || "—")}</td>
         <td>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">${t("open")}</a>` : (tx.receipt_path ? t("unavailable") : "—")}</td>
@@ -208,9 +238,11 @@
       container.innerHTML = `<p class="muted small-text">${t("noCategories")}</p>`;
       return;
     }
-    container.innerHTML = categories.map((category) => {
+    const ordered = [...categories].sort((a, b) => displayCategoryName(a.name).localeCompare(displayCategoryName(b.name), LOCALES[language]));
+    container.innerHTML = ordered.map((category) => {
       const count = transactions.filter((tx) => tx.category === category.name).length;
-      return `<article class="category-card"><div><strong>${escapeHtml(category.name)}</strong><div class="muted small-text">${t("transactionCount", { count })}</div></div><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="${t("deleteCategory")}">×</button></article>`;
+      const countLabel = count === 1 ? t("oneTransaction", { count }) : t("transactionCount", { count });
+      return `<article class="category-card"><div><strong>${escapeHtml(displayCategoryName(category.name))}</strong><div class="muted small-text">${countLabel}</div></div><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="${t("deleteCategory")}">×</button></article>`;
     }).join("");
   }
 
@@ -257,7 +289,7 @@
     $("#stats-balance").textContent = formatMoney(balance);
     $("#stats-income").textContent = formatMoney(income);
     $("#stats-expenses").textContent = formatMoney(expense);
-    $("#stats-period-label").textContent = `${from} — ${to}`;
+    $("#stats-period-label").textContent = from === to ? formatDate(from) : `${formatDate(from)} — ${formatDate(to)}`;
     $("#period-net").textContent = `${net >= 0 ? "+" : "−"}${formatMoney(Math.abs(net))}`;
     $("#period-net").className = net >= 0 ? "positive" : "negative";
     drawChart(from, to, before);
@@ -273,15 +305,19 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     const width = rect.width, height = rect.height;
-    const left = 46, right = 12, top = 14, bottom = 28;
+    const left = 74, right = 12, top = 14, bottom = 28;
     const data = [];
     const day = new Date(`${from}T12:00:00`);
     const finish = new Date(`${to}T12:00:00`);
     let balance = openingBalance;
-    while (day <= finish && data.length < 400) {
+    const totalDays = Math.floor((finish - day) / 86400000) + 1;
+    const sampleEvery = Math.max(1, Math.ceil(totalDays / 400));
+    let dayIndex = 0;
+    while (day <= finish) {
       const iso = dateToISO(day);
       for (const tx of transactions) if (tx.transaction_date === iso) balance += (tx.kind === "Income" ? 1 : -1) * Number(tx.amount);
-      data.push({ date: iso, value: balance });
+      if (dayIndex % sampleEvery === 0 || iso === to) data.push({ date: iso, value: balance });
+      dayIndex++;
       day.setDate(day.getDate() + 1);
     }
     if (!data.length) return;
@@ -310,7 +346,7 @@
     data.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.value)) : ctx.moveTo(x(index), y(point.value)));
     ctx.strokeStyle = "#e89308"; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke();
     ctx.fillStyle = "#98a2b3"; ctx.font = "9px DM Sans, sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(from, left, height - 8); ctx.textAlign = "right"; ctx.fillText(to, width - right, height - 8);
+    ctx.fillText(formatDate(from), left, height - 8); ctx.textAlign = "right"; ctx.fillText(formatDate(to), width - right, height - 8);
   }
 
   async function uploadReceipt(file) {
@@ -343,8 +379,11 @@
       const year = Number(match[1] || match[6]);
       const month = Number(match[2] || match[5]);
       const day = Number(match[3] || match[4]);
-      date = `${year < 100 ? 2000 + year : year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      if (Number.isNaN(new Date(`${date}T00:00:00`).getTime())) date = null;
+      const fullYear = year < 100 ? 2000 + year : year;
+      const parsed = new Date(fullYear, month - 1, day);
+      if (parsed.getFullYear() === fullYear && parsed.getMonth() === month - 1 && parsed.getDate() === day) {
+        date = `${fullYear}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      }
     }
     return { total, date };
   }
@@ -372,7 +411,7 @@
         if (error) throw error;
       }
     } catch (error) {
-      showAuthMessage(error.message || t("signinFailed"));
+      showAuthMessage(friendlyError(error, "authFailed"));
     } finally {
       button.disabled = false;
     }
@@ -399,7 +438,7 @@
       await refreshAll();
     } catch (error) {
       if (receiptPath) await deleteReceipt(receiptPath);
-      showMessage(error.message || t("saveTransactionFailed"), "error");
+      showMessage(friendlyError(error, "saveTransactionFailed"), "error");
     }
   }
 
@@ -408,7 +447,7 @@
     const name = $("#category-name").value.trim();
     if (!name) return;
     const { error } = await supabaseClient.from("categories").insert({ user_id: userId(), name });
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "categorySaveFailed"), "error");
     $("#category-form").reset();
     showMessage(t("categoryAdded"));
     await refreshAll();
@@ -419,7 +458,7 @@
     const { error } = await supabaseClient.from("goals").insert({
       user_id: userId(), name: $("#goal-name").value.trim(), target: Number($("#goal-target").value), saved: 0
     });
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "goalSaveFailed"), "error");
     $("#goal-form").reset();
     showMessage(t("goalCreated"));
     await refreshAll();
@@ -434,7 +473,7 @@
     if (!Number.isFinite(amount) || amount === 0) return showMessage(t("validNonzero"), "error");
     const saved = Math.max(0, Number(goal.saved) + amount);
     const { error } = await supabaseClient.from("goals").update({ saved }).eq("id", id).eq("user_id", userId());
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "goalUpdateFailed"), "error");
     await refreshAll();
   }
 
@@ -442,16 +481,16 @@
     const tx = transactions.find((item) => item.id === id);
     if (!tx || !window.confirm(t("deleteTransactionConfirm"))) return;
     const { error } = await supabaseClient.from("transactions").delete().eq("id", id).eq("user_id", userId());
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "deleteFailed"), "error");
     await deleteReceipt(tx.receipt_path);
     showMessage(t("transactionDeleted"));
     await refreshAll();
   }
 
   async function removeCategory(id, name) {
-    if (!window.confirm(t("deleteCategoryConfirm", { name }))) return;
+    if (!window.confirm(t("deleteCategoryConfirm", { name: displayCategoryName(name) }))) return;
     const { error } = await supabaseClient.from("categories").delete().eq("id", id).eq("user_id", userId());
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "deleteFailed"), "error");
     showMessage(t("categoryDeleted"));
     await refreshAll();
   }
@@ -459,7 +498,7 @@
   async function removeGoal(id) {
     if (!window.confirm(t("deleteGoalConfirm"))) return;
     const { error } = await supabaseClient.from("goals").delete().eq("id", id).eq("user_id", userId());
-    if (error) return showMessage(error.message, "error");
+    if (error) return showMessage(friendlyError(error, "deleteFailed"), "error");
     showMessage(t("goalDeleted"));
     await refreshAll();
   }
@@ -468,7 +507,7 @@
     if (!file) return;
     try {
       const backup = JSON.parse(await file.text());
-      if (backup.format !== "moneywise-local-backup-v1") throw new Error("This file is not a Klippo local backup.");
+      if (backup.format !== "moneywise-local-backup-v1") throw new Error(t("invalidBackup"));
       const importedCategories = (backup.categories || []).map((item) => ({ user_id: userId(), name: item.name }));
       if (importedCategories.length) {
         const result = await supabaseClient.from("categories").upsert(importedCategories, { onConflict: "user_id,name", ignoreDuplicates: true });
@@ -505,7 +544,7 @@
       showMessage(t("importSummary", { transactions: importedTransactions.length, goals: importedGoals.length, categories: importedCategories.length }));
       await refreshAll();
     } catch (error) {
-      showMessage(error.message || t("importFailed"), "error");
+      showMessage(friendlyError(error, "importFailed"), "error");
     } finally {
       $("#import-file").value = "";
     }
@@ -520,7 +559,7 @@
     button.disabled = true;
     button.textContent = t("scanning");
     try {
-      const ocrLanguage = language === "fi" ? "eng+fin" : language === "sv" ? "eng+swe" : "eng+rus";
+      const ocrLanguage = language === "fi" ? "fin" : language === "sv" ? "swe" : "eng";
       const result = await window.Tesseract.recognize(file, ocrLanguage);
       const extracted = parseReceiptText(result.data.text || "");
       if (extracted.total !== null) $("#tx-amount").value = extracted.total.toFixed(2);
@@ -528,7 +567,7 @@
       $("#tx-kind").value = "Expense";
       showMessage(extracted.total === null ? t("scannedCheck") : t("scannedReview"));
     } catch (error) {
-      showMessage(error.message || t("scanFailed"), "error");
+      showMessage(friendlyError(error, "scanFailed"), "error");
     } finally {
       button.disabled = false;
       button.textContent = t("scanText");
@@ -561,7 +600,7 @@
       const { error } = await supabaseClient.auth.updateUser({ password });
       button.disabled = false;
       if (error) {
-        message.textContent = error.message;
+        message.textContent = friendlyError(error, "couldNotLoad");
         return;
       }
       $("#recovery-view").classList.add("hidden");
@@ -574,11 +613,11 @@
       const email = $("#auth-email").value.trim();
       if (!email) return showAuthMessage(t("enterEmail"));
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
-      showAuthMessage(error ? error.message : t("resetSent"), !error);
+      showAuthMessage(error ? friendlyError(error, "authFailed") : t("resetSent"), !error);
     });
     $("#sign-out").addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signOut();
-      if (error) showMessage(error.message, "error");
+      if (error) showMessage(friendlyError(error, "couldNotLoad"), "error");
     });
     $("#main-nav").addEventListener("click", (event) => {
       const button = event.target.closest("[data-tab]");
@@ -647,7 +686,7 @@
       if (event === "PASSWORD_RECOVERY") $("#recovery-view").classList.remove("hidden");
     });
     supabaseClient.auth.getSession().then(({ data, error }) => {
-      if (error) showAuthMessage(error.message);
+      if (error) showAuthMessage(friendlyError(error, "signinFailed"));
       renderSession(data?.session || null);
     });
   }
