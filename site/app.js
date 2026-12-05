@@ -1,5 +1,24 @@
 (() => {
-  const config = window.MONEYWISE_CONFIG || {};
+  const TEXTS = {
+    en: {
+      authTagline:"YOUR MONEY, IN RHYTHM", welcomeBack:"Welcome back", createAccountTitle:"Create your account", authSigninHelp:"Sign in to pick up where you left off.", authSignupHelp:"Start tracking your money with a free account.", signIn:"Sign in", createAccount:"Create account", switchToSignIn:"Already have an account? Sign in", authFootnote:"Your data is private to your account and syncs across your devices.", emailAddress:"Email address", password:"Password", passwordPlaceholder:"At least 8 characters", confirmPassword:"Confirm password", forgotPassword:"Forgot password?", language:"Language", transactions:"Transactions", statistics:"Statistics", categories:"Categories", savingsGoals:"Savings goals", privateToAccount:"Private to your account", importBackup:"Import local backup", personalFinance:"PERSONAL FINANCE", signOut:"Sign out", addTransaction:"Add a transaction", transactionHelp:"Keep your income and spending up to date.", date:"Date", type:"Type", expense:"Expense", income:"Income", category:"Category", amount:"Amount", note:"Note", optionalNote:"Optional note", takePhoto:"Take photo", chooseFile:"Choose file", noFile:"No file selected", scanText:"Scan text", currentBalance:"Current balance", allTime:"All time", incomeThisMonth:"Income this month", expensesThisMonth:"Expenses this month", calendarMonth:"This calendar month", recentTransactions:"Recent transactions", latestActivity:"Your latest activity across devices.", receipt:"Receipt", noTransactions:"No transactions yet", addFirstTransaction:"Add your first transaction above to start tracking your money.", balancePeriodEnd:"Balance at period end", selectedPeriod:"Selected period", balanceOverTime:"Balance over time", dailyBalance:"Daily balance based on your transactions.", last7Days:"Last 7 days", last30Days:"Last 30 days", last3Months:"Last 3 months", last6Months:"Last 6 months", lastYear:"Last year", customRange:"Custom range", balanceChart:"Balance chart", netChange:"Net change this period", expenses:"Expenses", yourCategories:"Your categories", categoriesHelp:"Use categories to understand where your money goes.", newCategory:"New category", categoryPlaceholder:"e.g. Travel", addCategory:"Add category", goalName:"Goal name", goalPlaceholder:"e.g. A summer trip", targetAmount:"Target amount", createGoal:"Create goal", goalsHelp:"Make progress toward things that matter to you.", noGoals:"No savings goals yet", createGoalHelp:"Create a goal and track your progress over time.", chooseNewPassword:"Choose a new password", passwordLength:"Use at least 8 characters.", newPassword:"New password", confirmNewPassword:"Confirm new password", updatePassword:"Update password", account:"Account", couldNotLoad:"Could not load your data.", kindIncome:"Income", kindExpense:"Expense", open:"Open", unavailable:"Unavailable", deleteTransaction:"Delete transaction", deleteCategory:"Delete category", noCategories:"No categories yet.", transactionCount:"{count} transactions", addSavings:"Add savings", deleteGoal:"Delete goal", savedOf:"{saved} saved of {target}", progressComplete:"{pct}% complete", toGo:"{amount} to go", periodNet:"Net change this period", signupMismatch:"Passwords do not match.", confirmAccount:"Check your email to confirm your account, then sign in.", accountCreated:"Account created. Your data will sync across devices.", signinFailed:"Could not complete sign in.", noFileSelected:"No file selected", transactionAdded:"Transaction added.", saveTransactionFailed:"Could not save the transaction.", categoryAdded:"Category added.", goalCreated:"Savings goal created.", addSavingsPrompt:"How much would you like to add to “{name}”? Use a negative amount to withdraw.", validNonzero:"Enter a valid non-zero amount.", deleteTransactionConfirm:"Delete this transaction?", deleteCategoryConfirm:"Delete “{name}”? Existing transactions will keep this category name.", deleteGoalConfirm:"Delete this savings goal?", transactionDeleted:"Transaction deleted.", categoryDeleted:"Category deleted.", goalDeleted:"Goal deleted.", importSummary:"Imported {transactions} transactions, {goals} goals, and {categories} categories.", importFailed:"Could not import this backup.", receiptRequired:"Choose or take a receipt photo first.", pdfOcr:"OCR works with receipt images. You can still attach the PDF.", ocrLoadFailed:"Receipt scanning could not load. Check your internet connection.", scanning:"Scanning…", scannedCheck:"Text scanned. Check the receipt and enter the amount.", scannedReview:"Receipt scanned. Review the date and amount.", scanFailed:"Could not scan this receipt.", passwordsMismatch:"Passwords do not match.", passwordUpdated:"Password updated.", enterEmail:"Enter your email address first.", resetSent:"Password reset instructions sent. Check your email.", receiptPhotoSelected:"Receipt photo selected", setupWarning:"Supabase is not configured yet. Follow WEB_SETUP.md and add your project URL and publishable key to site/config.js."
+    },
+    fi: {
+      authTagline:"RAHASI OIKEASSA TAHDISSA", welcomeBack:"Tervetuloa takaisin", createAccountTitle:"Luo tilisi", authSigninHelp:"Kirjaudu sisään jatkaaksesi.", authSignupHelp:"Aloita rahankäytön seuranta ilmaisella tilillä.", signIn:"Kirjaudu sisään", createAccount:"Luo tili", switchToSignIn:"Onko sinulla jo tili? Kirjaudu sisään", authFootnote:"Tietosi ovat yksityisiä ja synkronoituvat laitteidesi välillä.", emailAddress:"Sähköpostiosoite", password:"Salasana", passwordPlaceholder:"Vähintään 8 merkkiä", confirmPassword:"Vahvista salasana", forgotPassword:"Unohditko salasanan?", language:"Kieli", transactions:"Tapahtumat", statistics:"Tilastot", categories:"Luokat", savingsGoals:"Säästötavoitteet", privateToAccount:"Vain sinun tililläsi", importBackup:"Tuo paikallinen varmuuskopio", personalFinance:"HENKILÖKOHTAINEN TALOUS", signOut:"Kirjaudu ulos", addTransaction:"Lisää tapahtuma", transactionHelp:"Pidä tulot ja menot ajan tasalla.", date:"Päivämäärä", type:"Tyyppi", expense:"Meno", income:"Tulo", category:"Luokka", amount:"Summa", note:"Muistiinpano", optionalNote:"Valinnainen muistiinpano", takePhoto:"Ota kuva", chooseFile:"Valitse tiedosto", noFile:"Ei tiedostoa valittuna", scanText:"Tunnista teksti", currentBalance:"Nykyinen saldo", allTime:"Kaikki ajat", incomeThisMonth:"Tulot tässä kuussa", expensesThisMonth:"Menot tässä kuussa", calendarMonth:"Tämä kalenterikuukausi", recentTransactions:"Viimeisimmät tapahtumat", latestActivity:"Viimeisimmät tapahtumasi kaikilla laitteilla.", receipt:"Kuitti", noTransactions:"Ei vielä tapahtumia", addFirstTransaction:"Aloita lisäämällä ensimmäinen tapahtumasi yllä.", balancePeriodEnd:"Saldo kauden lopussa", selectedPeriod:"Valittu ajanjakso", balanceOverTime:"Saldo ajan mittaan", dailyBalance:"Päivittäinen saldo tapahtumiesi perusteella.", last7Days:"Viimeiset 7 päivää", last30Days:"Viimeiset 30 päivää", last3Months:"Viimeiset 3 kuukautta", last6Months:"Viimeiset 6 kuukautta", lastYear:"Viime vuosi", customRange:"Mukautettu ajanjakso", balanceChart:"Saldokaavio", netChange:"Nettomuutos tällä ajanjaksolla", expenses:"Menot", yourCategories:"Luokkasi", categoriesHelp:"Seuraa luokkien avulla, mihin rahasi kuluvat.", newCategory:"Uusi luokka", categoryPlaceholder:"esim. Matka", addCategory:"Lisää luokka", goalName:"Tavoitteen nimi", goalPlaceholder:"esim. Kesäloma", targetAmount:"Tavoitesumma", createGoal:"Luo tavoite", goalsHelp:"Säästä sinulle tärkeisiin asioihin.", noGoals:"Ei vielä säästötavoitteita", createGoalHelp:"Luo tavoite ja seuraa edistymistäsi.", chooseNewPassword:"Valitse uusi salasana", passwordLength:"Käytä vähintään 8 merkkiä.", newPassword:"Uusi salasana", confirmNewPassword:"Vahvista uusi salasana", updatePassword:"Päivitä salasana", account:"Tili", couldNotLoad:"Tietojen lataaminen epäonnistui.", kindIncome:"Tulo", kindExpense:"Meno", open:"Avaa", unavailable:"Ei saatavilla", deleteTransaction:"Poista tapahtuma", deleteCategory:"Poista luokka", noCategories:"Ei vielä luokkia.", transactionCount:"{count} tapahtumaa", addSavings:"Lisää säästöjä", deleteGoal:"Poista tavoite", savedOf:"{saved} säästetty / {target}", progressComplete:"{pct} % valmis", toGo:"{amount} jäljellä", periodNet:"Nettomuutos tällä ajanjaksolla", signupMismatch:"Salasanat eivät täsmää.", confirmAccount:"Vahvista tilisi sähköpostiin lähetetystä viestistä ja kirjaudu sitten sisään.", accountCreated:"Tili luotu. Tietosi synkronoituvat laitteiden välillä.", signinFailed:"Sisäänkirjautuminen epäonnistui.", noFileSelected:"Tiedostoa ei ole valittu", transactionAdded:"Tapahtuma lisätty.", saveTransactionFailed:"Tapahtuman tallentaminen epäonnistui.", categoryAdded:"Luokka lisätty.", goalCreated:"Säästötavoite luotu.", addSavingsPrompt:"Kuinka paljon haluat lisätä kohteeseen ”{name}”? Nostaaksesi summaa käytä negatiivista lukua.", validNonzero:"Anna kelvollinen nollasta poikkeava summa.", deleteTransactionConfirm:"Poistetaanko tämä tapahtuma?", deleteCategoryConfirm:"Poistetaanko ”{name}”? Aiempiin tapahtumiin jää luokan nimi.", deleteGoalConfirm:"Poistetaanko tämä säästötavoite?", transactionDeleted:"Tapahtuma poistettu.", categoryDeleted:"Luokka poistettu.", goalDeleted:"Tavoite poistettu.", importSummary:"Tuotiin {transactions} tapahtumaa, {goals} tavoitetta ja {categories} luokkaa.", importFailed:"Varmuuskopion tuonti epäonnistui.", receiptRequired:"Valitse tai ota ensin kuva kuitista.", pdfOcr:"Tekstintunnistus toimii kuittikuvilla. Voit silti liittää PDF-tiedoston.", ocrLoadFailed:"Kuitin tunnistuksen lataaminen epäonnistui. Tarkista internetyhteys.", scanning:"Tunnistetaan…", scannedCheck:"Teksti tunnistettu. Tarkista kuitti ja syötä summa.", scannedReview:"Kuitti tunnistettu. Tarkista päivämäärä ja summa.", scanFailed:"Kuitin tunnistus epäonnistui.", passwordsMismatch:"Salasanat eivät täsmää.", passwordUpdated:"Salasana päivitetty.", enterEmail:"Anna ensin sähköpostiosoitteesi.", resetSent:"Salasanan palautusohjeet lähetettiin sähköpostiisi.", receiptPhotoSelected:"Kuittikuva valittu", setupWarning:"Supabasea ei ole vielä määritetty. Lisää projektin URL-osoite ja julkinen avain tiedostoon site/config.js WEB_SETUP.md-ohjeen mukaan."
+    },
+    sv: {
+      authTagline:"DINA PENGAR I RÄTT TAKT", welcomeBack:"Välkommen tillbaka", createAccountTitle:"Skapa ditt konto", authSigninHelp:"Logga in för att fortsätta där du slutade.", authSignupHelp:"Börja följa din ekonomi med ett kostnadsfritt konto.", signIn:"Logga in", createAccount:"Skapa konto", switchToSignIn:"Har du redan ett konto? Logga in", authFootnote:"Dina uppgifter är privata och synkroniseras mellan dina enheter.", emailAddress:"E-postadress", password:"Lösenord", passwordPlaceholder:"Minst 8 tecken", confirmPassword:"Bekräfta lösenord", forgotPassword:"Glömt lösenordet?", language:"Språk", transactions:"Transaktioner", statistics:"Statistik", categories:"Kategorier", savingsGoals:"Sparmål", privateToAccount:"Privat för ditt konto", importBackup:"Importera lokal säkerhetskopia", personalFinance:"PRIVATEKONOMI", signOut:"Logga ut", addTransaction:"Lägg till transaktion", transactionHelp:"Håll dina inkomster och utgifter uppdaterade.", date:"Datum", type:"Typ", expense:"Utgift", income:"Inkomst", category:"Kategori", amount:"Belopp", note:"Anteckning", optionalNote:"Valfri anteckning", takePhoto:"Ta ett foto", chooseFile:"Välj fil", noFile:"Ingen fil vald", scanText:"Läs av text", currentBalance:"Nuvarande saldo", allTime:"Totalt", incomeThisMonth:"Inkomster denna månad", expensesThisMonth:"Utgifter denna månad", calendarMonth:"Denna kalendermånad", recentTransactions:"Senaste transaktionerna", latestActivity:"Din senaste aktivitet på alla enheter.", receipt:"Kvitto", noTransactions:"Inga transaktioner ännu", addFirstTransaction:"Lägg till din första transaktion ovan för att komma igång.", balancePeriodEnd:"Saldo vid periodens slut", selectedPeriod:"Vald period", balanceOverTime:"Saldo över tid", dailyBalance:"Dagligt saldo baserat på dina transaktioner.", last7Days:"Senaste 7 dagarna", last30Days:"Senaste 30 dagarna", last3Months:"Senaste 3 månaderna", last6Months:"Senaste 6 månaderna", lastYear:"Senaste året", customRange:"Anpassat intervall", balanceChart:"Saldograf", netChange:"Nettoförändring under perioden", expenses:"Utgifter", yourCategories:"Dina kategorier", categoriesHelp:"Använd kategorier för att se vart pengarna går.", newCategory:"Ny kategori", categoryPlaceholder:"t.ex. Resor", addCategory:"Lägg till kategori", goalName:"Målets namn", goalPlaceholder:"t.ex. Sommarresa", targetAmount:"Målbelopp", createGoal:"Skapa mål", goalsHelp:"Spara till sådant som betyder något för dig.", noGoals:"Inga sparmål ännu", createGoalHelp:"Skapa ett mål och följ dina framsteg över tid.", chooseNewPassword:"Välj ett nytt lösenord", passwordLength:"Använd minst 8 tecken.", newPassword:"Nytt lösenord", confirmNewPassword:"Bekräfta nytt lösenord", updatePassword:"Uppdatera lösenord", account:"Konto", couldNotLoad:"Det gick inte att läsa in dina uppgifter.", kindIncome:"Inkomst", kindExpense:"Utgift", open:"Öppna", unavailable:"Inte tillgänglig", deleteTransaction:"Ta bort transaktion", deleteCategory:"Ta bort kategori", noCategories:"Inga kategorier ännu.", transactionCount:"{count} transaktioner", addSavings:"Lägg till sparande", deleteGoal:"Ta bort mål", savedOf:"{saved} sparat av {target}", progressComplete:"{pct} % klart", toGo:"{amount} kvar", periodNet:"Nettoförändring under perioden", signupMismatch:"Lösenorden stämmer inte överens.", confirmAccount:"Bekräfta kontot via e-postmeddelandet och logga sedan in.", accountCreated:"Kontot har skapats. Dina uppgifter synkroniseras mellan enheter.", signinFailed:"Det gick inte att logga in.", noFileSelected:"Ingen fil vald", transactionAdded:"Transaktionen har lagts till.", saveTransactionFailed:"Det gick inte att spara transaktionen.", categoryAdded:"Kategorin har lagts till.", goalCreated:"Sparmålet har skapats.", addSavingsPrompt:"Hur mycket vill du lägga till för ”{name}”? Ange ett negativt belopp för att ta ut pengar.", validNonzero:"Ange ett giltigt belopp som inte är noll.", deleteTransactionConfirm:"Ta bort den här transaktionen?", deleteCategoryConfirm:"Ta bort ”{name}”? Befintliga transaktioner behåller kategorinamnet.", deleteGoalConfirm:"Ta bort det här sparmålet?", transactionDeleted:"Transaktionen har tagits bort.", categoryDeleted:"Kategorin har tagits bort.", goalDeleted:"Målet har tagits bort.", importSummary:"Importerade {transactions} transaktioner, {goals} mål och {categories} kategorier.", importFailed:"Det gick inte att importera säkerhetskopian.", receiptRequired:"Välj eller ta först ett foto av kvittot.", pdfOcr:"Textigenkänning fungerar med kvittobilder. Du kan ändå bifoga PDF-filen.", ocrLoadFailed:"Det gick inte att läsa in kvittoskanningen. Kontrollera internetanslutningen.", scanning:"Skannar…", scannedCheck:"Texten har lästs av. Kontrollera kvittot och ange beloppet.", scannedReview:"Kvittot har skannats. Kontrollera datum och belopp.", scanFailed:"Det gick inte att skanna kvittot.", passwordsMismatch:"Lösenorden stämmer inte överens.", passwordUpdated:"Lösenordet har uppdaterats.", enterEmail:"Ange din e-postadress först.", resetSent:"Instruktioner för återställning har skickats till din e-post.", receiptPhotoSelected:"Kvittofoto valt", setupWarning:"Supabase är inte konfigurerat ännu. Följ WEB_SETUP.md och lägg till projektets URL och publicerbara nyckel i site/config.js."
+    }
+  };
+  Object.assign(TEXTS.en, { deleteCategory: "Delete category" });
+  Object.assign(TEXTS.fi, { deleteCategory: "Poista luokka" });
+  Object.assign(TEXTS.sv, { deleteCategory: "Ta bort kategori" });
+  const LANGUAGE_KEY = "raharytmi-language";
+  let language = localStorage.getItem(LANGUAGE_KEY) || (navigator.language.startsWith("fi") ? "fi" : navigator.language.startsWith("sv") ? "sv" : "en");
+  const LOCALES = { en: "en-GB", fi: "fi-FI", sv: "sv-SE" };
+  const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), TEXTS[language]?.[key] || TEXTS.en[key] || key);
+
+  const config = window.KLIPPO_CONFIG || {};
   const configReady = /^https:\/\/.+\.supabase\.co$/.test(config.supabaseUrl || "") &&
     !!config.supabaseKey && !config.supabaseKey.includes("YOUR_");
   const DEFAULT_CATEGORIES = ["Groceries", "Transport", "Housing", "Dining", "Health", "Entertainment", "Clothing", "Subscriptions", "Salary", "Other"];
@@ -14,11 +33,12 @@
   let activeTab = "transactions";
   let statsStart = null;
   let statsEnd = null;
+  let selectedReceiptFile = null;
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char]));
-  const formatMoney = (value) => new Intl.NumberFormat(undefined, {
+  const formatMoney = (value) => new Intl.NumberFormat(LOCALES[language], {
     minimumFractionDigits: 2, maximumFractionDigits: 2
   }).format(Number(value || 0));
   const dateToISO = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -28,6 +48,32 @@
     return dateToISO(new Date(now.getFullYear(), now.getMonth(), 1));
   };
   const userId = () => session?.user?.id;
+
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.title = `Raharytmi — ${t("personalFinance")}`;
+    document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = t(element.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { element.placeholder = t(element.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((element) => { element.setAttribute("aria-label", t(element.dataset.i18nAria)); });
+    document.querySelectorAll(".language-select").forEach((select) => { select.value = language; select.setAttribute("aria-label", t("language")); });
+    setAuthMode(authView.dataset.mode || "signin");
+    setTab(activeTab);
+    if (session) {
+      populateCategorySelect();
+      renderTransactions();
+      renderSummary();
+      renderCategories();
+      renderGoals();
+      renderStatistics();
+    }
+  }
+
+  function changeLanguage(nextLanguage) {
+    if (!TEXTS[nextLanguage]) return;
+    language = nextLanguage;
+    localStorage.setItem(LANGUAGE_KEY, language);
+    applyLanguage();
+  }
 
   function showMessage(message, type = "success") {
     const box = $("#app-message");
@@ -46,12 +92,11 @@
 
   function setAuthMode(mode) {
     const registering = mode === "signup";
-    $("#auth-title").textContent = registering ? "Create your account" : "Welcome back";
-    $("#auth-description").textContent = registering
-      ? "Start tracking your money with a free account."
-      : "Sign in to pick up where you left off.";
-    $("#auth-submit").textContent = registering ? "Create account" : "Sign in";
-    $("#auth-toggle").textContent = registering ? "Already have an account? Sign in" : "Create an account";
+    $("#auth-title").textContent = registering ? t("createAccountTitle") : t("welcomeBack");
+    $("#auth-description").textContent = registering ? t("authSignupHelp") : t("authSigninHelp");
+    $("#auth-submit").textContent = registering ? t("createAccount") : t("signIn");
+    $("#auth-toggle").textContent = registering ? t("switchToSignIn") : t("createAccount");
+    $("#forgot-password").textContent = t("forgotPassword");
     $("#confirm-wrap").classList.toggle("hidden", !registering);
     $("#forgot-password").classList.toggle("hidden", registering);
     $("#auth-password").autocomplete = registering ? "new-password" : "current-password";
@@ -69,12 +114,12 @@
     }
     authView.classList.add("hidden");
     appView.classList.remove("hidden");
-    $("#user-email").textContent = session.user.email || "Account";
+    $("#user-email").textContent = session.user.email || t("account");
     try {
       await seedDefaultCategories();
       await refreshAll();
     } catch (error) {
-      showMessage(error.message || "Could not load your data.", "error");
+      showMessage(error.message || t("couldNotLoad"), "error");
     }
   }
 
@@ -135,12 +180,12 @@
       const signed = urls[index];
       return `<tr>
         <td>${escapeHtml(tx.transaction_date)}</td>
-        <td><span class="kind-pill ${income ? "income" : "expense"}">${income ? "Income" : "Expense"}</span></td>
+        <td><span class="kind-pill ${income ? "income" : "expense"}">${income ? t("kindIncome") : t("kindExpense")}</span></td>
         <td>${escapeHtml(tx.category)}</td>
         <td class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</td>
         <td>${escapeHtml(tx.note || "—")}</td>
-        <td>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">Open</a>` : (tx.receipt_path ? "Unavailable" : "—")}</td>
-        <td><button class="icon-button delete-transaction" data-id="${escapeHtml(tx.id)}" aria-label="Delete transaction">×</button></td>
+        <td>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">${t("open")}</a>` : (tx.receipt_path ? t("unavailable") : "—")}</td>
+        <td><button class="icon-button delete-transaction" data-id="${escapeHtml(tx.id)}" aria-label="${t("deleteTransaction")}">×</button></td>
       </tr>`;
     }).join("");
   }
@@ -160,12 +205,12 @@
   function renderCategories() {
     const container = $("#category-list");
     if (!categories.length) {
-      container.innerHTML = `<p class="muted small-text">No categories yet.</p>`;
+      container.innerHTML = `<p class="muted small-text">${t("noCategories")}</p>`;
       return;
     }
     container.innerHTML = categories.map((category) => {
       const count = transactions.filter((tx) => tx.category === category.name).length;
-      return `<article class="category-card"><div><strong>${escapeHtml(category.name)}</strong><div class="muted small-text">${count} transaction${count === 1 ? "" : "s"}</div></div><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="Delete category">×</button></article>`;
+      return `<article class="category-card"><div><strong>${escapeHtml(category.name)}</strong><div class="muted small-text">${t("transactionCount", { count })}</div></div><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="${t("deleteCategory")}">×</button></article>`;
     }).join("");
   }
 
@@ -175,9 +220,9 @@
     list.innerHTML = goals.map((goal) => {
       const pct = Math.min(100, Math.round(Number(goal.saved) / Number(goal.target) * 100));
       return `<article class="goal-card">
-        <div class="goal-top"><div><h3>${escapeHtml(goal.name)}</h3><span class="goal-values">${formatMoney(goal.saved)} saved of ${formatMoney(goal.target)}</span></div>
-          <div class="goal-actions"><button class="button subtle compact add-to-goal" data-id="${escapeHtml(goal.id)}">Add savings</button><button class="icon-button delete-goal" data-id="${escapeHtml(goal.id)}" aria-label="Delete goal">×</button></div></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-label"><span>${pct}% complete</span><span>${formatMoney(Math.max(0, Number(goal.target) - Number(goal.saved)))} to go</span></div>
+        <div class="goal-top"><div><h3>${escapeHtml(goal.name)}</h3><span class="goal-values">${t("savedOf", { saved: formatMoney(goal.saved), target: formatMoney(goal.target) })}</span></div>
+          <div class="goal-actions"><button class="button subtle compact add-to-goal" data-id="${escapeHtml(goal.id)}">${t("addSavings")}</button><button class="icon-button delete-goal" data-id="${escapeHtml(goal.id)}" aria-label="${t("deleteGoal")}">×</button></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-label"><span>${t("progressComplete", { pct })}</span><span>${t("toGo", { amount: formatMoney(Math.max(0, Number(goal.target) - Number(goal.saved)))})}</span></div>
       </article>`;
     }).join("");
   }
@@ -259,11 +304,11 @@
     data.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.value)) : ctx.moveTo(x(index), y(point.value)));
     ctx.lineTo(x(data.length - 1), height - bottom); ctx.lineTo(x(0), height - bottom); ctx.closePath();
     const fill = ctx.createLinearGradient(0, top, 0, height - bottom);
-    fill.addColorStop(0, "rgba(70,104,232,.20)"); fill.addColorStop(1, "rgba(70,104,232,.01)");
+    fill.addColorStop(0, "rgba(245,158,11,.24)"); fill.addColorStop(1, "rgba(245,158,11,.01)");
     ctx.fillStyle = fill; ctx.fill();
     ctx.beginPath();
     data.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.value)) : ctx.moveTo(x(index), y(point.value)));
-    ctx.strokeStyle = "#506de4"; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.strokeStyle = "#e89308"; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke();
     ctx.fillStyle = "#98a2b3"; ctx.font = "9px DM Sans, sans-serif"; ctx.textAlign = "left";
     ctx.fillText(from, left, height - 8); ctx.textAlign = "right"; ctx.fillText(to, width - right, height - 8);
   }
@@ -289,7 +334,7 @@
     const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
     const amounts = (line) => [...line.matchAll(/(?<![\d.,])(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)[.,](\d{2})(?!\d)/g)]
       .map((match) => Number(`${match[1].replace(/[ \u00a0]/g, "")}.${match[2]}`));
-    const totals = lines.filter((line) => /total|amount due|grand total|итог|всего|к оплате|сумма/i.test(line)).flatMap(amounts);
+    const totals = lines.filter((line) => /total|amount due|grand total|итог|всего|к оплате|сумма|yhteensä|maksettavaa|summa|att betala|totalt/i.test(line)).flatMap(amounts);
     const allAmounts = lines.flatMap(amounts);
     const total = totals.length ? Math.max(...totals) : allAmounts.length ? Math.max(...allAmounts) : null;
     const match = text.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})|\b(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})\b/);
@@ -315,19 +360,19 @@
     showAuthMessage("");
     try {
       if (mode === "signup") {
-        if (password !== $("#auth-confirm").value) throw new Error("Passwords do not match.");
+        if (password !== $("#auth-confirm").value) throw new Error(t("signupMismatch"));
         const { data, error } = await supabaseClient.auth.signUp({
           email, password, options: { emailRedirectTo: window.location.href.split("#")[0] }
         });
         if (error) throw error;
-        if (!data.session) showAuthMessage("Check your email to confirm your account, then sign in.", true);
-        else showAuthMessage("Account created. Your data will sync across devices.", true);
+        if (!data.session) showAuthMessage(t("confirmAccount"), true);
+        else showAuthMessage(t("accountCreated"), true);
       } else {
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
     } catch (error) {
-      showAuthMessage(error.message || "Could not complete sign in.");
+      showAuthMessage(error.message || t("signinFailed"));
     } finally {
       button.disabled = false;
     }
@@ -335,7 +380,7 @@
 
   async function saveTransaction(event) {
     event.preventDefault();
-    const file = $("#tx-receipt").files[0] || null;
+    const file = selectedReceiptFile;
     let receiptPath = null;
     try {
       if (file) receiptPath = await uploadReceipt(file);
@@ -347,13 +392,14 @@
       const { error } = await supabaseClient.from("transactions").insert(row);
       if (error) throw error;
       $("#transaction-form").reset();
+      selectedReceiptFile = null;
       $("#tx-date").value = todayISO();
-      $("#receipt-name").textContent = "No file selected";
-      showMessage("Transaction added.");
+      $("#receipt-name").textContent = t("noFileSelected");
+      showMessage(t("transactionAdded"));
       await refreshAll();
     } catch (error) {
       if (receiptPath) await deleteReceipt(receiptPath);
-      showMessage(error.message || "Could not save the transaction.", "error");
+      showMessage(error.message || t("saveTransactionFailed"), "error");
     }
   }
 
@@ -364,7 +410,7 @@
     const { error } = await supabaseClient.from("categories").insert({ user_id: userId(), name });
     if (error) return showMessage(error.message, "error");
     $("#category-form").reset();
-    showMessage("Category added.");
+    showMessage(t("categoryAdded"));
     await refreshAll();
   }
 
@@ -375,17 +421,17 @@
     });
     if (error) return showMessage(error.message, "error");
     $("#goal-form").reset();
-    showMessage("Savings goal created.");
+    showMessage(t("goalCreated"));
     await refreshAll();
   }
 
   async function addSavings(id) {
     const goal = goals.find((item) => item.id === id);
     if (!goal) return;
-    const input = window.prompt(`How much would you like to add to “${goal.name}”? Use a negative amount to withdraw.`);
+    const input = window.prompt(t("addSavingsPrompt", { name: goal.name }));
     if (input === null || input.trim() === "") return;
     const amount = Number(input.replace(",", "."));
-    if (!Number.isFinite(amount) || amount === 0) return showMessage("Enter a valid non-zero amount.", "error");
+    if (!Number.isFinite(amount) || amount === 0) return showMessage(t("validNonzero"), "error");
     const saved = Math.max(0, Number(goal.saved) + amount);
     const { error } = await supabaseClient.from("goals").update({ saved }).eq("id", id).eq("user_id", userId());
     if (error) return showMessage(error.message, "error");
@@ -394,27 +440,27 @@
 
   async function removeTransaction(id) {
     const tx = transactions.find((item) => item.id === id);
-    if (!tx || !window.confirm("Delete this transaction?")) return;
+    if (!tx || !window.confirm(t("deleteTransactionConfirm"))) return;
     const { error } = await supabaseClient.from("transactions").delete().eq("id", id).eq("user_id", userId());
     if (error) return showMessage(error.message, "error");
     await deleteReceipt(tx.receipt_path);
-    showMessage("Transaction deleted.");
+    showMessage(t("transactionDeleted"));
     await refreshAll();
   }
 
   async function removeCategory(id, name) {
-    if (!window.confirm(`Delete “${name}”? Existing transactions will keep this category name.`)) return;
+    if (!window.confirm(t("deleteCategoryConfirm", { name }))) return;
     const { error } = await supabaseClient.from("categories").delete().eq("id", id).eq("user_id", userId());
     if (error) return showMessage(error.message, "error");
-    showMessage("Category deleted.");
+    showMessage(t("categoryDeleted"));
     await refreshAll();
   }
 
   async function removeGoal(id) {
-    if (!window.confirm("Delete this savings goal?")) return;
+    if (!window.confirm(t("deleteGoalConfirm"))) return;
     const { error } = await supabaseClient.from("goals").delete().eq("id", id).eq("user_id", userId());
     if (error) return showMessage(error.message, "error");
-    showMessage("Goal deleted.");
+    showMessage(t("goalDeleted"));
     await refreshAll();
   }
 
@@ -422,7 +468,7 @@
     if (!file) return;
     try {
       const backup = JSON.parse(await file.text());
-      if (backup.format !== "moneywise-local-backup-v1") throw new Error("This file is not a Moneywise local backup.");
+      if (backup.format !== "moneywise-local-backup-v1") throw new Error("This file is not a Klippo local backup.");
       const importedCategories = (backup.categories || []).map((item) => ({ user_id: userId(), name: item.name }));
       if (importedCategories.length) {
         const result = await supabaseClient.from("categories").upsert(importedCategories, { onConflict: "user_id,name", ignoreDuplicates: true });
@@ -456,35 +502,36 @@
         const { error } = await supabaseClient.from("transactions").upsert(importedTransactions, { onConflict: "user_id,legacy_id" });
         if (error) throw error;
       }
-      showMessage(`Imported ${importedTransactions.length} transactions, ${importedGoals.length} goals, and ${importedCategories.length} categories.`);
+      showMessage(t("importSummary", { transactions: importedTransactions.length, goals: importedGoals.length, categories: importedCategories.length }));
       await refreshAll();
     } catch (error) {
-      showMessage(error.message || "Could not import this backup.", "error");
+      showMessage(error.message || t("importFailed"), "error");
     } finally {
       $("#import-file").value = "";
     }
   }
 
   async function scanReceipt() {
-    const file = $("#tx-receipt").files[0];
-    if (!file) return showMessage("Choose or take a receipt photo first.", "error");
-    if (file.type === "application/pdf") return showMessage("OCR works with receipt images. You can still attach the PDF.", "error");
-    if (!window.Tesseract) return showMessage("Receipt scanning could not load. Check your internet connection.", "error");
+    const file = selectedReceiptFile;
+    if (!file) return showMessage(t("receiptRequired"), "error");
+    if (file.type === "application/pdf") return showMessage(t("pdfOcr"), "error");
+    if (!window.Tesseract) return showMessage(t("ocrLoadFailed"), "error");
     const button = $("#scan-receipt");
     button.disabled = true;
-    button.textContent = "Scanning…";
+    button.textContent = t("scanning");
     try {
-      const result = await window.Tesseract.recognize(file, "eng+rus");
+      const ocrLanguage = language === "fi" ? "eng+fin" : language === "sv" ? "eng+swe" : "eng+rus";
+      const result = await window.Tesseract.recognize(file, ocrLanguage);
       const extracted = parseReceiptText(result.data.text || "");
       if (extracted.total !== null) $("#tx-amount").value = extracted.total.toFixed(2);
       if (extracted.date) $("#tx-date").value = extracted.date;
       $("#tx-kind").value = "Expense";
-      showMessage(extracted.total === null ? "Text scanned. Check the receipt and enter the amount." : "Receipt scanned. Review the date and amount.");
+      showMessage(extracted.total === null ? t("scannedCheck") : t("scannedReview"));
     } catch (error) {
-      showMessage(error.message || "Could not scan this receipt.", "error");
+      showMessage(error.message || t("scanFailed"), "error");
     } finally {
       button.disabled = false;
-      button.textContent = "Scan text";
+      button.textContent = t("scanText");
     }
   }
 
@@ -492,18 +539,21 @@
     activeTab = tab;
     document.querySelectorAll(".nav-item[data-tab]").forEach((item) => item.classList.toggle("active", item.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${tab}`));
-    $("#page-title").textContent = ({ transactions: "Transactions", statistics: "Statistics", categories: "Categories", goals: "Savings goals" })[tab];
+    $("#page-title").textContent = t(({ transactions: "transactions", statistics: "statistics", categories: "categories", goals: "savingsGoals" })[tab]);
     if (tab === "statistics") renderStatistics();
   }
 
   function bindEvents() {
+    document.querySelectorAll(".language-select").forEach((select) => {
+      select.addEventListener("change", (event) => changeLanguage(event.target.value));
+    });
     $("#auth-form").addEventListener("submit", handleAuth);
     $("#recovery-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const password = $("#new-password").value;
       const message = $("#recovery-message");
       if (password !== $("#new-password-confirm").value) {
-        message.textContent = "Passwords do not match.";
+        message.textContent = t("passwordsMismatch");
         return;
       }
       const button = event.currentTarget.querySelector("button[type=submit]");
@@ -516,15 +566,15 @@
       }
       $("#recovery-view").classList.add("hidden");
       $("#recovery-form").reset();
-      showMessage("Password updated.");
+      showMessage(t("passwordUpdated"));
     });
     $("#auth-toggle").addEventListener("click", () => setAuthMode((authView.dataset.mode || "signin") === "signup" ? "signin" : "signup"));
     $("#forgot-password").addEventListener("click", async () => {
       if (!configReady) return;
       const email = $("#auth-email").value.trim();
-      if (!email) return showAuthMessage("Enter your email address first.");
+      if (!email) return showAuthMessage(t("enterEmail"));
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
-      showAuthMessage(error ? error.message : "Password reset instructions sent. Check your email.", !error);
+      showAuthMessage(error ? error.message : t("resetSent"), !error);
     });
     $("#sign-out").addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signOut();
@@ -535,8 +585,16 @@
       if (button) setTab(button.dataset.tab);
     });
     $("#transaction-form").addEventListener("submit", saveTransaction);
-    $("#tx-receipt").addEventListener("change", (event) => {
-      $("#receipt-name").textContent = event.target.files[0]?.name || "No file selected";
+    const receiptInputs = [$("#tx-camera"), $("#tx-receipt")];
+    receiptInputs.forEach((input) => {
+      input.addEventListener("click", () => { input.value = ""; });
+      input.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        selectedReceiptFile = file;
+        receiptInputs.filter((other) => other !== input).forEach((other) => { other.value = ""; });
+        $("#receipt-name").textContent = file.name || t("receiptPhotoSelected");
+      });
     });
     $("#scan-receipt").addEventListener("click", scanReceipt);
     $("#transaction-rows").addEventListener("click", (event) => {
@@ -575,10 +633,10 @@
 
   function initialize() {
     bindEvents();
-    setAuthMode("signin");
+    applyLanguage();
     if (!configReady || !window.supabase?.createClient) {
       const warning = $("#setup-warning");
-      warning.textContent = "Supabase is not configured yet. Follow WEB_SETUP.md and add your project URL and publishable key to site/config.js.";
+      warning.textContent = t("setupWarning");
       warning.classList.remove("hidden");
       $("#auth-submit").disabled = true;
       return;
