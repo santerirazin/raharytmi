@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+money.db
+money.db-*
+moneywise-local-backup.json
+receipts/*

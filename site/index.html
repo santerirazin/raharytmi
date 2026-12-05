@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Moneywise — Personal finance</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="auth-view" class="auth-layout">
+    <div class="auth-brand">
+      <div class="brand-mark">m</div>
+      <span>moneywise</span>
+    </div>
+    <section class="auth-card">
+      <p class="eyebrow">YOUR MONEY, IN FOCUS</p>
+      <h1 id="auth-title">Welcome back</h1>
+      <p id="auth-description" class="muted">Sign in to pick up where you left off.</p>
+      <form id="auth-form" class="stack">
+        <label>Email address<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <label id="confirm-wrap" class="hidden">Confirm password<input id="auth-confirm" type="password" autocomplete="new-password" minlength="8"></label>
+        <button id="auth-submit" class="button primary full" type="submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+      <button id="auth-toggle" class="link-button full">Create an account</button>
+      <button id="forgot-password" class="link-button full">Forgot password?</button>
+      <p class="auth-footnote">Your data is private to your account and syncs across your devices.</p>
+    </section>
+    <p id="setup-warning" class="setup-warning hidden"></p>
+  </div>
+
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#"><span class="brand-mark small">m</span><span>moneywise</span></a>
+      <nav id="main-nav" class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="transactions"><span class="nav-icon">▤</span>Transactions</button>
+        <button class="nav-item" data-tab="statistics"><span class="nav-icon">⌁</span>Statistics</button>
+        <button class="nav-item" data-tab="categories"><span class="nav-icon">◫</span>Categories</button>
+        <button class="nav-item" data-tab="goals"><span class="nav-icon">◎</span>Savings goals</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><span>Private to your account</span></div>
+        <button id="import-data" class="nav-item import-button" aria-label="Import local backup" title="Import local backup"><span class="nav-icon">↥</span>Import local backup</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL FINANCE</p><h1 id="page-title">Transactions</h1></div>
+        <div class="account-menu"><span id="user-email" class="account-email"></span><button id="sign-out" class="button subtle">Sign out</button></div>
+      </header>
+      <div id="app-message" class="app-message hidden" role="status" aria-live="polite"></div>
+
+      <section id="tab-transactions" class="tab-panel">
+        <div class="panel transaction-panel">
+          <div class="panel-heading"><div><h2>Add a transaction</h2><p class="muted">Keep your income and spending up to date.</p></div></div>
+          <form id="transaction-form" class="transaction-form">
+            <label>Date<input id="tx-date" type="date" required></label>
+            <label>Type<select id="tx-kind"><option>Expense</option><option>Income</option></select></label>
+            <label>Category<select id="tx-category" required></select></label>
+            <label>Amount<input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label class="note-field">Note<input id="tx-note" type="text" maxlength="160" placeholder="Optional note"></label>
+            <div class="receipt-field">
+              <label class="file-label" for="tx-receipt">Attach receipt<input id="tx-receipt" type="file" accept="image/*,application/pdf" capture="environment"></label>
+              <span id="receipt-name" class="muted small-text">No file selected</span>
+              <button id="scan-receipt" type="button" class="button subtle compact">Scan text</button>
+            </div>
+            <button class="button primary add-button" type="submit">Add transaction</button>
+          </form>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card"><span class="summary-label">Current balance</span><strong id="balance-value">0.00</strong><span class="summary-caption">All time</span></article>
+          <article class="summary-card"><span class="summary-label">Income this month</span><strong id="income-value" class="positive">0.00</strong><span class="summary-caption">This calendar month</span></article>
+          <article class="summary-card"><span class="summary-label">Expenses this month</span><strong id="expense-value" class="negative">0.00</strong><span class="summary-caption">This calendar month</span></article>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading table-heading"><div><h2>Recent transactions</h2><p class="muted">Your latest activity across devices.</p></div><span id="transaction-count" class="count-pill">0</span></div>
+          <div class="table-scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th>Receipt</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+          <div id="transactions-empty" class="empty-state hidden"><div class="empty-icon">↗</div><h3>No transactions yet</h3><p>Add your first transaction above to start tracking your money.</p></div>
+        </div>
+      </section>
+
+      <section id="tab-statistics" class="tab-panel hidden">
+        <div class="summary-grid stats-summary">
+          <article class="summary-card"><span class="summary-label">Balance at period end</span><strong id="stats-balance">0.00</strong><span id="stats-period-label" class="summary-caption">Last 30 days</span></article>
+          <article class="summary-card"><span class="summary-label">Income</span><strong id="stats-income" class="positive">0.00</strong><span class="summary-caption">Selected period</span></article>
+          <article class="summary-card"><span class="summary-label">Expenses</span><strong id="stats-expenses" class="negative">0.00</strong><span class="summary-caption">Selected period</span></article>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-heading chart-heading"><div><h2>Balance over time</h2><p class="muted">Daily balance based on your transactions.</p></div><div class="period-controls"><select id="period-select"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 3 months</option><option value="180">Last 6 months</option><option value="365">Last year</option><option value="all">All time</option><option value="custom">Custom range</option></select><input id="period-start" type="date" class="hidden"><input id="period-end" type="date" class="hidden"></div></div>
+          <div class="chart-wrap"><canvas id="balance-chart" aria-label="Balance chart"></canvas></div>
+          <div class="chart-net"><span>Net change this period</span><strong id="period-net">0.00</strong></div>
+        </div>
+      </section>
+
+      <section id="tab-categories" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Your categories</h2><p class="muted">Use categories to understand where your money goes.</p></div></div>
+          <form id="category-form" class="inline-form"><label class="grow">New category<input id="category-name" type="text" maxlength="48" placeholder="e.g. Travel" required></label><button class="button primary" type="submit">Add category</button></form>
+          <div id="category-list" class="category-grid"></div>
+        </div>
+      </section>
+
+      <section id="tab-goals" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Savings goals</h2><p class="muted">Make progress toward things that matter to you.</p></div></div>
+          <form id="goal-form" class="inline-form goal-form"><label class="grow">Goal name<input id="goal-name" type="text" maxlength="80" placeholder="e.g. A summer trip" required></label><label>Target amount<input id="goal-target" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><button class="button primary" type="submit">Create goal</button></form>
+          <div id="goal-list" class="goal-list"></div>
+          <div id="goals-empty" class="empty-state hidden"><div class="empty-icon">◎</div><h3>No savings goals yet</h3><p>Create a goal and track your progress over time.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="recovery-view" class="modal-backdrop hidden">
+    <section class="recovery-card" role="dialog" aria-modal="true" aria-labelledby="recovery-title">
+      <h2 id="recovery-title">Choose a new password</h2>
+      <p class="muted">Use at least 8 characters.</p>
+      <form id="recovery-form" class="stack">
+        <label>New password<input id="new-password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirm new password<input id="new-password-confirm" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="button primary full" type="submit">Update password</button>
+      </form>
+      <p id="recovery-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</body>
+</html>
