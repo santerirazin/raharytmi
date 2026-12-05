@@ -893,3 +893,45 @@ th:nth-child(4) {
   }
   
 }
+/* Klippo blue theme */
+:root {
+  background:#f2f7ff;
+  --ink:#132b4e;
+  --muted:#6d809b;
+  --line:#d5e5f7;
+  --blue:#1769e0;
+  --blue-dark:#0f56c5;
+  --shadow:0 12px 40px rgba(20,82,160,.09);
+}
+.brand-mark {
+  background:linear-gradient(145deg,#38a2ff,#1760d6);
+  box-shadow:0 7px 16px #1769e044;
+}
+.auth-layout {
+  background:radial-gradient(ellipse at 50% 0,#dceeff 0,transparent 55%),#f2f7ff;
+}
+.nav-item.active {
+  color:#135ec6;
+  background:#e8f2ff;
+}
+.panel,.summary-card {
+  border-color:#dfe9f7;
+}
+.count-pill {
+  background:#eaf2ff;
+  color:#356bb5;
+}
+.empty-icon {
+  background:#e5f1ff;
+  color:#1769e0;
+}
+.progress-fill {
+  background:linear-gradient(90deg,#38a2ff,#1760d6);
+}
+.input:focus,input:focus,select:focus {
+  border-color:#58a3f7;
+  box-shadow:0 0 0 3px #3182ce22;
+}
+.button.primary {
+  box-shadow:0 6px 12px #1769e033;
+}
