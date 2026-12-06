@@ -746,7 +746,7 @@
         date = `${fullYear}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
       }
     }
-    return { total, date };
+    const paymentText = lines.join(" "); const paymentMethod = /\b(?:cash|käteinen|käteisellä|kontant)\b/i.test(paymentText) ? "Cash" : /\b(?:visa|master\s?card|debit|credit|card|kortti|kortilla|pankkikort)\b/i.test(paymentText) ? "Card" : null; const storePatterns = [/\bK[- ]?Market\b/i, /\bK[- ]?Citymarket\b/i, /\bS[- ]?Market\b/i, /\bPrisma\b/i, /\bLidl\b/i, /\bAlepa\b/i, /\bTokmanni\b/i, /\bR[- ]?Kioski\b/i, /\bHesburger\b/i, /\bIkea\b/i]; const knownStore = lines.slice(0, 12).map((line) => storePatterns.map((pattern) => line.match(pattern)).find(Boolean)).find(Boolean); const merchant = knownStore?.[0] || lines.slice(0, 6).find((line) => line.length >= 3 && line.length <= 70 && /[A-Za-zÀ-ž]/.test(line) && !/\d{3,}/.test(line) && !/(?:receipt|kuitti|kvitto|invoice|y-tunnus|alv|vat)/i.test(line)) || null; return { total, date, merchant, paymentMethod };
   }
 
   async function handleAuth(event) {
@@ -943,7 +943,7 @@
       const result = await window.Tesseract.recognize(file, ocrLanguage);
       const extracted = parseReceiptText(result.data.text || "");
       if (extracted.total !== null) $("#tx-amount").value = extracted.total.toFixed(2);
-      if (extracted.date) $("#tx-date").value = extracted.date;
+      if (extracted.date) $("#tx-date").value = extracted.date; if (extracted.merchant) $("#tx-merchant").value = extracted.merchant; if (extracted.paymentMethod) { const paymentChoice = document.querySelector("input[name='payment_method'][value='" + extracted.paymentMethod + "']"); if (paymentChoice) paymentChoice.checked = true; }
       $("#tx-kind").value = "Expense";
       status.textContent = extracted.total === null ? t("scannedCheck") : t("scannedReview");
       updateWizardStep(extracted.total === null ? 0 : 1);
