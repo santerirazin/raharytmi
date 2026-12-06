@@ -19,6 +19,9 @@
   Object.assign(TEXTS.en, { authTagline:"Your money, in rhythm", personalFinance:"Personal finance", settings:"Settings", settingsHelp:"Manage your account and preferences.", appearance:"Appearance", theme:"Theme", lightTheme:"Light", darkTheme:"Dark", openMenu:"Open menu", closeMenu:"Close menu" });
   Object.assign(TEXTS.fi, { authTagline:"Rahasi omassa tahdissaan", personalFinance:"Henkilökohtainen talous", settings:"Asetukset", settingsHelp:"Hallinnoi tiliäsi ja asetuksiasi.", appearance:"Ulkoasu", theme:"Teema", lightTheme:"Vaalea", darkTheme:"Tumma", openMenu:"Avaa valikko", closeMenu:"Sulje valikko" });
   Object.assign(TEXTS.sv, { authTagline:"Dina pengar i din takt", personalFinance:"Privatekonomi", settings:"Inställningar", settingsHelp:"Hantera ditt konto och dina inställningar.", appearance:"Utseende", theme:"Tema", lightTheme:"Ljust", darkTheme:"Mörkt", openMenu:"Öppna menyn", closeMenu:"Stäng menyn" });
+  Object.assign(TEXTS.en, { transactions:"Transactions", recentTransactions:"Recent transactions", addTransactionManual:"Add a transaction manually", scanReceipt:"Scan a receipt", whenDidItHappen:"When did it happen?", howMuch:"How much was it?", whatWasItFor:"What was it for?", howDidYouPay:"How did you pay?", anythingToAdd:"Anything else?", payByCard:"Card", payByCash:"Cash", paymentMethod:"Payment", paymentUnknown:"Not specified", stepOf:"Step {step} of {total}", next:"Continue", back:"Back", saveTransaction:"Save transaction", closeDialog:"Close dialog", categoryTransactions:"Category transactions", noCategoryTransactions:"No transactions in this category yet.", today:"Today", chartBalance:"Balance", paymentColumnMissing:"Payment type saved with this transaction." });
+  Object.assign(TEXTS.fi, { transactions:"Transaktiot", recentTransactions:"Viimeisimmät transaktiot", noTransactions:"Ei vielä transaktioita", addFirstTransaction:"Lisää ensimmäinen transaktio aloittaaksesi rahankäytön seurannan.", transactionCount:"{count} transaktiota", oneTransaction:"{count} transaktio", transactionAdded:"Transaktio lisätty.", transactionDeleted:"Transaktio poistettu.", saveTransactionFailed:"Transaktion tallentaminen epäonnistui.", addTransactionManual:"Lisää transaktio käsin", scanReceipt:"Skannaa kuitti", whenDidItHappen:"Milloin maksoit?", howMuch:"Kuinka paljon maksoit?", whatWasItFor:"Mihin ostos liittyi?", howDidYouPay:"Miten maksoit?", anythingToAdd:"Haluatko lisätä muistiinpanon?", payByCard:"Kortilla", payByCash:"Käteisellä", paymentMethod:"Maksutapa", paymentUnknown:"Ei ilmoitettu", stepOf:"Vaihe {step}/{total}", next:"Jatka", back:"Takaisin", saveTransaction:"Tallenna transaktio", closeDialog:"Sulje ikkuna", categoryTransactions:"Luokan transaktiot", noCategoryTransactions:"Tässä luokassa ei vielä ole transaktioita.", today:"Tänään", chartBalance:"Saldo", paymentColumnMissing:"Maksutapa tallennettiin transaktion yhteyteen." });
+  Object.assign(TEXTS.sv, { transactions:"Transaktioner", recentTransactions:"Senaste transaktionerna", addTransactionManual:"Lägg till transaktion manuellt", scanReceipt:"Skanna kvitto", whenDidItHappen:"När hände det?", howMuch:"Hur mycket var det?", whatWasItFor:"Vad gällde köpet?", howDidYouPay:"Hur betalade du?", anythingToAdd:"Vill du lägga till en anteckning?", payByCard:"Kort", payByCash:"Kontant", paymentMethod:"Betalsätt", paymentUnknown:"Ej angivet", stepOf:"Steg {step} av {total}", next:"Fortsätt", back:"Tillbaka", saveTransaction:"Spara transaktion", closeDialog:"Stäng dialogrutan", categoryTransactions:"Transaktioner i kategorin", noCategoryTransactions:"Det finns inga transaktioner i den här kategorin ännu.", today:"I dag", chartBalance:"Saldo", paymentColumnMissing:"Betalsättet sparades tillsammans med transaktionen." });
   const LANGUAGE_KEY = "raharytmi-language";
   const THEME_KEY = "raharytmi-theme";
   const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
@@ -43,6 +46,9 @@
   let statsStart = null;
   let statsEnd = null;
   let selectedReceiptFile = null;
+  let paymentMethodColumnAvailable = null;
+  let wizardStep = 0;
+  let chartPoints = [];
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -184,13 +190,19 @@
 
   async function loadRows() {
     const [txResult, categoryResult, goalResult] = await Promise.all([
-      supabaseClient.from("transactions").select("id,transaction_date,kind,category,amount,note,receipt_path,created_at")
+      supabaseClient.from("transactions").select("id,transaction_date,kind,category,amount,note,receipt_path,payment_method,created_at")
         .eq("user_id", userId()).order("transaction_date", { ascending: false }).order("created_at", { ascending: false }),
       supabaseClient.from("categories").select("id,name").eq("user_id", userId()).order("name"),
       supabaseClient.from("goals").select("id,name,target,saved,created_at").eq("user_id", userId()).order("created_at", { ascending: false })
     ]);
-    for (const result of [txResult, categoryResult, goalResult]) if (result.error) throw result.error;
-    transactions = txResult.data || [];
+    let resolvedTxResult = txResult;
+    if (txResult.error && isMissingPaymentMethodColumn(txResult.error)) {
+      paymentMethodColumnAvailable = false;
+      resolvedTxResult = await supabaseClient.from("transactions").select("id,transaction_date,kind,category,amount,note,receipt_path,created_at")
+        .eq("user_id", userId()).order("transaction_date", { ascending: false }).order("created_at", { ascending: false });
+    } else if (!txResult.error) paymentMethodColumnAvailable = true;
+    for (const result of [resolvedTxResult, categoryResult, goalResult]) if (result.error) throw result.error;
+    transactions = (resolvedTxResult.data || []).map(decodeTransaction);
     categories = categoryResult.data || [];
     goals = goalResult.data || [];
   }
@@ -213,6 +225,39 @@
     if (categories.some((item) => item.name === previous)) select.value = previous;
   }
 
+  function isMissingPaymentMethodColumn(error) {
+    const text = `${error?.code || ""} ${error?.message || ""} ${error?.details || ""}`.toLowerCase();
+    return text.includes("payment_method") && (/column|schema cache|does not exist|not found/.test(text) || error?.code === "42703" || error?.code === "pgrst204");
+  }
+
+  function decodeTransaction(tx) {
+    const note = String(tx.note || "");
+    const marker = note.match(/^\[\[raharytmi:payment=(card|cash)\]\](?:\r?\n)?/i);
+    const payment_method = tx.payment_method || (marker ? (marker[1].toLowerCase() === "cash" ? "Cash" : "Card") : null);
+    return { ...tx, payment_method, note: marker ? note.slice(marker[0].length) : note };
+  }
+
+  function paymentTaggedNote(paymentMethod, note) {
+    return `[[raharytmi:payment=${paymentMethod.toLowerCase()}]]${note ? `\n${note}` : ""}`;
+  }
+
+  async function insertTransaction(row) {
+    const table = supabaseClient.from("transactions");
+    if (paymentMethodColumnAvailable === false) {
+      const { payment_method: paymentMethod, ...legacyRow } = row;
+      return table.insert({ ...legacyRow, note: paymentTaggedNote(paymentMethod, row.note) });
+    }
+    const result = await table.insert(row);
+    if (!result.error) {
+      paymentMethodColumnAvailable = true;
+      return result;
+    }
+    if (!isMissingPaymentMethodColumn(result.error)) return result;
+    paymentMethodColumnAvailable = false;
+    const { payment_method: paymentMethod, ...legacyRow } = row;
+    return table.insert({ ...legacyRow, note: paymentTaggedNote(paymentMethod, row.note) });
+  }
+
   async function signedReceiptUrl(path) {
     const { data, error } = await supabaseClient.storage.from("receipts").createSignedUrl(path, 60 * 15);
     return error ? "" : data.signedUrl;
@@ -220,10 +265,12 @@
 
   async function renderTransactions() {
     const body = $("#transaction-rows");
+    const cards = $("#transaction-cards");
     $("#transaction-count").textContent = String(transactions.length);
     $("#transactions-empty").classList.toggle("hidden", transactions.length !== 0);
     if (!transactions.length) {
       body.innerHTML = "";
+      cards.innerHTML = "";
       return;
     }
     const urls = await Promise.all(transactions.map((tx) => tx.receipt_path ? signedReceiptUrl(tx.receipt_path) : ""));
@@ -234,12 +281,48 @@
         <td>${escapeHtml(formatDate(tx.transaction_date))}</td>
         <td><span class="kind-pill ${income ? "income" : "expense"}">${income ? t("kindIncome") : t("kindExpense")}</span></td>
         <td>${escapeHtml(displayCategoryName(tx.category))}</td>
+        <td><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span></td>
         <td class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</td>
         <td>${escapeHtml(tx.note || "—")}</td>
         <td>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">${t("open")}</a>` : (tx.receipt_path ? t("unavailable") : "—")}</td>
         <td><button class="icon-button delete-transaction" data-id="${escapeHtml(tx.id)}" aria-label="${t("deleteTransaction")}">×</button></td>
       </tr>`;
     }).join("");
+    cards.innerHTML = transactions.map((tx, index) => {
+      const income = tx.kind === "Income";
+      const signed = urls[index];
+      return `<article class="transaction-card">
+        <div class="transaction-card-top"><div><strong>${escapeHtml(displayCategoryName(tx.category))}</strong><span class="transaction-card-date">${escapeHtml(formatDate(tx.transaction_date))} · ${income ? t("kindIncome") : t("kindExpense")}</span></div><strong class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</strong></div>
+        <div class="transaction-card-meta"><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">${t("open")}</a>` : ""}</div>
+        ${tx.note ? `<p class="transaction-card-note">${escapeHtml(tx.note)}</p>` : ""}
+        <button class="icon-button delete-transaction transaction-card-delete" data-id="${escapeHtml(tx.id)}" aria-label="${t("deleteTransaction")}">×</button>
+      </article>`;
+    }).join("");
+  }
+
+  function paymentLabel(method) {
+    if (method === "Card") return t("payByCard");
+    if (method === "Cash") return t("payByCash");
+    return t("paymentUnknown");
+  }
+
+  function showChartTooltip(index) {
+    const point = chartPoints[index];
+    if (!point) return;
+    const canvas = $("#balance-chart");
+    const tooltip = $("#chart-tooltip");
+    const wrap = $(".chart-wrap");
+    tooltip.innerHTML = `<span>${t("chartBalance")}</span><strong>${escapeHtml(formatMoney(point.value))}</strong><time>${escapeHtml(formatDate(point.date))}</time>`;
+    tooltip.classList.remove("hidden");
+    const maxLeft = Math.max(4, wrap.clientWidth - tooltip.offsetWidth - 8);
+    const maxTop = Math.max(4, wrap.clientHeight - tooltip.offsetHeight - 8);
+    tooltip.style.left = `${Math.max(4, Math.min(point.x + 12, maxLeft))}px`;
+    tooltip.style.top = `${Math.max(4, Math.min(point.y - tooltip.offsetHeight - 10, maxTop))}px`;
+    canvas.dataset.activePoint = String(index);
+  }
+
+  function hideChartTooltip() {
+    $("#chart-tooltip").classList.add("hidden");
   }
 
   function renderSummary() {
@@ -264,8 +347,63 @@
     container.innerHTML = ordered.map((category) => {
       const count = transactions.filter((tx) => tx.category === category.name).length;
       const countLabel = count === 1 ? t("oneTransaction", { count }) : t("transactionCount", { count });
-      return `<article class="category-card"><div><strong>${escapeHtml(displayCategoryName(category.name))}</strong><div class="muted small-text">${countLabel}</div></div><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="${t("deleteCategory")}">×</button></article>`;
+      return `<article class="category-card"><button class="category-open" type="button" data-category="${escapeHtml(category.name)}" aria-label="${escapeHtml(displayCategoryName(category.name))} · ${escapeHtml(countLabel)}"><span class="category-card-copy"><strong>${escapeHtml(displayCategoryName(category.name))}</strong><span class="muted small-text">${countLabel}</span></span><span class="category-open-icon" aria-hidden="true">›</span></button><button class="icon-button delete-category" data-id="${escapeHtml(category.id)}" data-name="${escapeHtml(category.name)}" aria-label="${t("deleteCategory")}">×</button></article>`;
     }).join("");
+  }
+
+  function openCategoryTransactions(categoryName) {
+    const matches = transactions.filter((tx) => tx.category === categoryName);
+    $("#category-dialog-title").textContent = displayCategoryName(categoryName);
+    const list = $("#category-transactions-list");
+    if (!matches.length) {
+      list.innerHTML = `<p class="category-empty">${t("noCategoryTransactions")}</p>`;
+    } else {
+      list.innerHTML = matches.map((tx) => {
+        const income = tx.kind === "Income";
+        return `<article class="category-transaction-row"><div><strong class="${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</strong><span>${escapeHtml(formatDate(tx.transaction_date))} · ${income ? t("kindIncome") : t("kindExpense")}</span>${tx.note ? `<p>${escapeHtml(tx.note)}</p>` : ""}</div><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span></article>`;
+      }).join("");
+    }
+    $("#category-transactions-dialog").showModal();
+  }
+
+  function updateWizardStep(step) {
+    const steps = [...document.querySelectorAll(".wizard-step")];
+    wizardStep = Math.max(0, Math.min(steps.length - 1, step));
+    steps.forEach((section, index) => section.classList.toggle("hidden", index !== wizardStep));
+    $("#wizard-step-count").textContent = t("stepOf", { step: wizardStep + 1, total: steps.length });
+    $("#wizard-progress-bar").style.width = `${((wizardStep + 1) / steps.length) * 100}%`;
+    $("#tx-step-back").disabled = wizardStep === 0;
+    $("#tx-step-next").classList.toggle("hidden", wizardStep === steps.length - 1);
+    $("#tx-step-save").classList.toggle("hidden", wizardStep !== steps.length - 1);
+    const field = steps[wizardStep].querySelector("input:not([type=radio]),select,textarea,input[type=radio]");
+    if (field) requestAnimationFrame(() => field.focus({ preventScroll: true }));
+  }
+
+  function openTransactionWizard({ preserveReceipt = false } = {}) {
+    const form = $("#transaction-form");
+    form.reset();
+    $("#tx-date").value = todayISO();
+    $("#tx-kind").value = "Expense";
+    if (!preserveReceipt) {
+      selectedReceiptFile = null;
+      $("#tx-receipt").value = "";
+    }
+    $("#receipt-name").textContent = selectedReceiptFile?.name || t("noFileSelected");
+    $("#tx-scan-status").textContent = "";
+    $("#tx-scan-status").classList.add("hidden");
+    $("#transaction-dialog").showModal();
+    updateWizardStep(0);
+  }
+
+  function wizardStepIsValid() {
+    const section = document.querySelector(`.wizard-step[data-step="${wizardStep}"]`);
+    const fields = [...section.querySelectorAll("input,select,textarea")];
+    for (const field of fields) {
+      if (field.checkValidity()) continue;
+      field.reportValidity();
+      return false;
+    }
+    return true;
   }
 
   function renderGoals() {
@@ -350,6 +488,7 @@
     min -= pad; max += pad;
     const x = (index) => left + (width - left - right) * (data.length === 1 ? .5 : index / (data.length - 1));
     const y = (value) => top + (height - top - bottom) * (1 - (value - min) / (max - min));
+    chartPoints = data.map((item, index) => ({ x: x(index), y: y(item.value), date: item.date, value: item.value }));
     const styles = getComputedStyle(document.documentElement);
     ctx.font = "11px Inter, sans-serif";
     ctx.textBaseline = "middle";
@@ -459,6 +598,11 @@
 
   async function saveTransaction(event) {
     event.preventDefault();
+    if (wizardStep < document.querySelectorAll(".wizard-step").length - 1) {
+      if (wizardStepIsValid()) updateWizardStep(wizardStep + 1);
+      return;
+    }
+    if (!wizardStepIsValid()) return;
     const file = selectedReceiptFile;
     let receiptPath = null;
     try {
@@ -466,13 +610,15 @@
       const row = {
         user_id: userId(), transaction_date: $("#tx-date").value,
         kind: $("#tx-kind").value, category: $("#tx-category").value,
-        amount: Number($("#tx-amount").value), note: $("#tx-note").value.trim(), receipt_path: receiptPath
+        amount: Number($("#tx-amount").value), note: $("#tx-note").value.trim(),
+        payment_method: $("input[name='payment_method']:checked").value, receipt_path: receiptPath
       };
-      const { error } = await supabaseClient.from("transactions").insert(row);
+      const { error } = await insertTransaction(row);
       if (error) throw error;
       $("#transaction-form").reset();
+      $("#transaction-dialog").close();
       selectedReceiptFile = null;
-      $("#tx-date").value = todayISO();
+      $("#tx-receipt").value = "";
       $("#receipt-name").textContent = t("noFileSelected");
       showMessage(t("transactionAdded"));
       await refreshAll();
@@ -590,14 +736,25 @@
     }
   }
 
-  async function scanReceipt() {
-    const file = selectedReceiptFile;
-    if (!file) return showMessage(t("receiptRequired"), "error");
-    if (file.type === "application/pdf") return showMessage(t("pdfOcr"), "error");
-    if (!window.Tesseract) return showMessage(t("ocrLoadFailed"), "error");
-    const button = $("#scan-receipt");
-    button.disabled = true;
-    button.textContent = t("scanning");
+  async function scanReceipt(file = selectedReceiptFile) {
+    const status = $("#tx-scan-status");
+    if (!file) {
+      status.textContent = t("receiptRequired");
+      status.classList.remove("hidden");
+      return;
+    }
+    if (file.type === "application/pdf") {
+      status.textContent = t("pdfOcr");
+      status.classList.remove("hidden");
+      return;
+    }
+    if (!window.Tesseract) {
+      status.textContent = t("ocrLoadFailed");
+      status.classList.remove("hidden");
+      return;
+    }
+    status.textContent = t("scanning");
+    status.classList.remove("hidden");
     try {
       const ocrLanguage = language === "fi" ? "fin" : language === "sv" ? "swe" : "eng";
       const result = await window.Tesseract.recognize(file, ocrLanguage);
@@ -605,12 +762,11 @@
       if (extracted.total !== null) $("#tx-amount").value = extracted.total.toFixed(2);
       if (extracted.date) $("#tx-date").value = extracted.date;
       $("#tx-kind").value = "Expense";
-      showMessage(extracted.total === null ? t("scannedCheck") : t("scannedReview"));
+      status.textContent = extracted.total === null ? t("scannedCheck") : t("scannedReview");
+      updateWizardStep(extracted.total === null ? 0 : 1);
     } catch (error) {
-      showMessage(friendlyError(error, "scanFailed"), "error");
-    } finally {
-      button.disabled = false;
-      button.textContent = t("scanText");
+      status.textContent = friendlyError(error, "scanFailed");
+      updateWizardStep(0);
     }
   }
 
@@ -684,26 +840,63 @@
     }, { rootMargin: "-120px 0px -65% 0px", threshold: 0 });
     document.querySelectorAll(".tab-panel").forEach((section) => sectionObserver.observe(section));
     $("#transaction-form").addEventListener("submit", saveTransaction);
-    const receiptInputs = [$("#tx-camera"), $("#tx-receipt")];
-    receiptInputs.forEach((input) => {
-      input.addEventListener("click", () => { input.value = ""; });
-      input.addEventListener("change", (event) => {
-        const file = event.target.files[0];
-        if (!file) return;
-        selectedReceiptFile = file;
-        receiptInputs.filter((other) => other !== input).forEach((other) => { other.value = ""; });
-        $("#receipt-name").textContent = file.name || t("receiptPhotoSelected");
-      });
+    $("#open-manual-transaction").addEventListener("click", () => openTransactionWizard());
+    $("#open-receipt-scan").addEventListener("click", () => { $("#tx-receipt").value = ""; $("#tx-receipt").click(); });
+    $("#tx-step-next").addEventListener("click", () => { if (wizardStepIsValid()) updateWizardStep(wizardStep + 1); });
+    $("#tx-step-back").addEventListener("click", () => updateWizardStep(wizardStep - 1));
+    $("#close-transaction-dialog").addEventListener("click", () => $("#transaction-dialog").close());
+    $("#transaction-dialog").addEventListener("click", (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+    $("#tx-receipt").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedReceiptFile = file;
+      $("#receipt-name").textContent = file.name || t("receiptPhotoSelected");
+      openTransactionWizard({ preserveReceipt: true });
+      scanReceipt(file);
     });
-    $("#scan-receipt").addEventListener("click", scanReceipt);
-    $("#transaction-rows").addEventListener("click", (event) => {
+    const handleTransactionDelete = (event) => {
       const button = event.target.closest(".delete-transaction");
       if (button) removeTransaction(button.dataset.id);
-    });
+    };
+    $("#transaction-rows").addEventListener("click", handleTransactionDelete);
+    $("#transaction-cards").addEventListener("click", handleTransactionDelete);
     $("#category-form").addEventListener("submit", createCategory);
     $("#category-list").addEventListener("click", (event) => {
       const button = event.target.closest(".delete-category");
-      if (button) removeCategory(button.dataset.id, button.dataset.name);
+      if (button) return removeCategory(button.dataset.id, button.dataset.name);
+      const card = event.target.closest(".category-open");
+      if (card) openCategoryTransactions(card.dataset.category);
+    });
+    $("#close-category-dialog").addEventListener("click", () => $("#category-transactions-dialog").close());
+    $("#category-transactions-dialog").addEventListener("click", (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+    const chart = $("#balance-chart");
+    chart.addEventListener("pointermove", (event) => {
+      if (!chartPoints.length) return;
+      const bounds = chart.getBoundingClientRect();
+      const localX = event.clientX - bounds.left;
+      const plotLeft = chartPoints[0].x;
+      const plotWidth = chartPoints[chartPoints.length - 1].x - plotLeft;
+      if (localX < plotLeft - 8 || localX > plotLeft + plotWidth + 8) return hideChartTooltip();
+      const index = plotWidth ? Math.max(0, Math.min(chartPoints.length - 1, Math.round((localX - plotLeft) / plotWidth * (chartPoints.length - 1)))) : 0;
+      showChartTooltip(index);
+    });
+    chart.addEventListener("pointerleave", (event) => { if (event.pointerType !== "touch") hideChartTooltip(); });
+    chart.addEventListener("click", (event) => {
+      if (!chartPoints.length) return;
+      const bounds = chart.getBoundingClientRect();
+      const localX = event.clientX - bounds.left;
+      const plotLeft = chartPoints[0].x;
+      const plotWidth = chartPoints[chartPoints.length - 1].x - plotLeft;
+      if (localX < plotLeft - 8 || localX > plotLeft + plotWidth + 8) return hideChartTooltip();
+      const index = plotWidth ? Math.max(0, Math.min(chartPoints.length - 1, Math.round((localX - plotLeft) / plotWidth * (chartPoints.length - 1)))) : 0;
+      showChartTooltip(index);
+    });
+    chart.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const current = Number(chart.dataset.activePoint || 0);
+      const next = Math.max(0, Math.min(chartPoints.length - 1, current + (event.key === "ArrowRight" ? 1 : -1)));
+      showChartTooltip(next);
     });
     $("#goal-form").addEventListener("submit", createGoal);
     $("#goal-list").addEventListener("click", (event) => {

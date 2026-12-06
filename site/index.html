@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f8ff">
   <title>Raharytmi</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=e98488d">
-  <link rel="apple-touch-icon" href="./icon.png?v=e98488d">
-  <link rel="stylesheet" href="./styles.css?v=e98488d">
+  <link rel="icon" type="image/png" href="./icon.png?v=tx-wizard">
+  <link rel="apple-touch-icon" href="./icon.png?v=tx-wizard">
+  <link rel="stylesheet" href="./styles.css?v=tx-wizard">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="./config.js"></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=tx-wizard" defer></script>
 </head>
 <body>
   <div id="auth-view" class="auth-layout">
@@ -66,23 +66,13 @@
 
       <section id="tab-transactions" class="tab-panel">
         <div class="panel transaction-panel">
-            <div class="panel-heading"><div><h2 data-i18n="addTransaction">Add a transaction</h2><p class="muted" data-i18n="transactionHelp">Keep your income and spending up to date.</p></div></div>
-          <form id="transaction-form" class="transaction-form">
-            <label><span data-i18n="date">Date</span><input id="tx-date" type="date" required></label>
-            <label><span data-i18n="type">Type</span><select id="tx-kind"><option value="Expense" data-i18n="expense">Expense</option><option value="Income" data-i18n="income">Income</option></select></label>
-            <label><span data-i18n="category">Category</span><select id="tx-category" required></select></label>
-            <label><span data-i18n="amount">Amount</span><input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
-            <label class="note-field"><span data-i18n="note">Note</span><input id="tx-note" type="text" maxlength="160" placeholder="Optional note" data-i18n-placeholder="optionalNote"></label>
-            <div class="receipt-field">
-              <div class="receipt-actions">
-                <label class="file-label camera-label" for="tx-camera"><span data-i18n="takePhoto">Take photo</span><input id="tx-camera" type="file" accept="image/*" capture="environment"></label>
-                <label class="file-label" for="tx-receipt"><span data-i18n="chooseFile">Choose file</span><input id="tx-receipt" type="file" accept="image/*,application/pdf"></label>
-              </div>
-              <span id="receipt-name" class="muted small-text" data-i18n="noFile">No file selected</span>
-              <button id="scan-receipt" type="button" class="button subtle compact" data-i18n="scanText">Scan text</button>
-            </div>
-            <button class="button primary add-button" type="submit" data-i18n="addTransaction">Add transaction</button>
-          </form>
+          <div class="panel-heading"><div><h2 data-i18n="addTransaction">Add a transaction</h2><p class="muted" data-i18n="transactionHelp">Keep your income and spending up to date.</p></div></div>
+          <div class="transaction-actions">
+            <button id="open-manual-transaction" class="button primary transaction-cta" type="button"><span class="cta-icon" aria-hidden="true">＋</span><span data-i18n="addTransactionManual">Lisää transaktio käsin</span></button>
+            <button id="open-receipt-scan" class="button subtle transaction-cta" type="button"><span class="cta-icon scan-icon" aria-hidden="true">▧</span><span data-i18n="scanReceipt">Skannaa kuitti</span></button>
+            <input id="tx-receipt" type="file" accept="image/*" capture="environment" hidden>
+          </div>
+          <p id="receipt-name" class="sr-only" data-i18n="noFile">No file selected</p>
         </div>
 
         <div class="summary-grid">
@@ -93,7 +83,8 @@
 
         <div class="panel table-panel">
           <div class="panel-heading table-heading"><div><h2 data-i18n="recentTransactions">Recent transactions</h2><p class="muted" data-i18n="latestActivity">Your latest activity across devices.</p></div><span id="transaction-count" class="count-pill">0</span></div>
-          <div class="table-scroll"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="type">Type</th><th data-i18n="category">Category</th><th data-i18n="amount">Amount</th><th data-i18n="note">Note</th><th data-i18n="receipt">Receipt</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+          <div class="table-scroll"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="type">Type</th><th data-i18n="category">Category</th><th data-i18n="paymentMethod">Payment</th><th data-i18n="amount">Amount</th><th data-i18n="note">Note</th><th data-i18n="receipt">Receipt</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+          <div id="transaction-cards" class="transaction-cards"></div>
           <div id="transactions-empty" class="empty-state hidden"><div class="empty-icon">↗</div><h3 data-i18n="noTransactions">No transactions yet</h3><p data-i18n="addFirstTransaction">Add your first transaction above to start tracking your money.</p></div>
         </div>
       </section>
@@ -106,7 +97,7 @@
         </div>
         <div class="panel chart-panel">
           <div class="panel-heading chart-heading"><div><h2 data-i18n="balanceOverTime">Balance over time</h2><p class="muted" data-i18n="dailyBalance">Daily balance based on your transactions.</p></div><div class="period-controls"><select id="period-select"><option value="7" data-i18n="last7Days">Last 7 days</option><option value="30" selected data-i18n="last30Days">Last 30 days</option><option value="90" data-i18n="last3Months">Last 3 months</option><option value="180" data-i18n="last6Months">Last 6 months</option><option value="365" data-i18n="lastYear">Last year</option><option value="all" data-i18n="allTime">All time</option><option value="custom" data-i18n="customRange">Custom range</option></select><input id="period-start" type="date" class="hidden"><input id="period-end" type="date" class="hidden"></div></div>
-          <div class="chart-wrap"><canvas id="balance-chart" aria-label="Balance chart" data-i18n-aria="balanceChart"></canvas></div>
+          <div class="chart-wrap"><canvas id="balance-chart" tabindex="0" aria-label="Balance chart" data-i18n-aria="balanceChart"></canvas><div id="chart-tooltip" class="chart-tooltip hidden" aria-live="polite"></div></div>
           <div class="chart-net"><span data-i18n="netChange">Net change this period</span><strong id="period-net">0.00</strong></div>
         </div>
       </section>
@@ -148,6 +139,26 @@
       </section>
     </main>
   </div>
+  <dialog id="transaction-dialog" class="transaction-dialog" aria-labelledby="wizard-title">
+    <form id="transaction-form" class="transaction-wizard">
+      <header class="wizard-header">
+        <div class="wizard-heading"><span id="wizard-step-count" class="wizard-step-count"></span><button id="close-transaction-dialog" class="icon-button wizard-close" type="button" aria-label="Close" data-i18n-aria="closeDialog">×</button></div>
+        <div class="wizard-progress"><span id="wizard-progress-bar"></span></div>
+        <h2 id="wizard-title" data-i18n="addTransactionManual">Lisää transaktio käsin</h2>
+      </header>
+      <p id="tx-scan-status" class="wizard-scan-status hidden" role="status" aria-live="polite"></p>
+      <section class="wizard-step" data-step="0"><h3 data-i18n="whenDidItHappen">When did it happen?</h3><label class="wizard-field"><span data-i18n="date">Date</span><input id="tx-date" type="date" required></label></section>
+      <section class="wizard-step hidden" data-step="1"><h3 data-i18n="howMuch">How much was it?</h3><label class="wizard-field amount-field"><span data-i18n="amount">Amount</span><span class="amount-input-wrap"><input id="tx-amount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00"><span aria-hidden="true">€</span></span></label></section>
+      <section class="wizard-step hidden" data-step="2"><h3 data-i18n="whatWasItFor">What was it for?</h3><label class="wizard-field"><span data-i18n="type">Type</span><select id="tx-kind"><option value="Expense" data-i18n="expense">Expense</option><option value="Income" data-i18n="income">Income</option></select></label><label class="wizard-field"><span data-i18n="category">Category</span><select id="tx-category" required></select></label></section>
+      <section class="wizard-step hidden" data-step="3"><h3 data-i18n="howDidYouPay">How did you pay?</h3><div class="payment-choices"><label class="payment-choice"><input type="radio" name="payment_method" value="Card" required><span class="payment-choice-icon" aria-hidden="true">▰</span><span data-i18n="payByCard">Card</span></label><label class="payment-choice"><input type="radio" name="payment_method" value="Cash" required><span class="payment-choice-icon" aria-hidden="true">◉</span><span data-i18n="payByCash">Cash</span></label></div></section>
+      <section class="wizard-step hidden" data-step="4"><h3 data-i18n="anythingToAdd">Anything else?</h3><label class="wizard-field"><span data-i18n="note">Note</span><input id="tx-note" type="text" maxlength="160" placeholder="Optional note" data-i18n-placeholder="optionalNote"></label></section>
+      <footer class="wizard-actions"><button id="tx-step-back" class="button subtle" type="button" data-i18n="back">Back</button><button id="tx-step-next" class="button primary" type="button" data-i18n="next">Continue</button><button id="tx-step-save" class="button primary hidden" type="submit" data-i18n="saveTransaction">Save transaction</button></footer>
+    </form>
+  </dialog>
+  <dialog id="category-transactions-dialog" class="category-transactions-dialog" aria-labelledby="category-dialog-title">
+    <div class="category-dialog-header"><div><p class="eyebrow" data-i18n="categoryTransactions">Category transactions</p><h2 id="category-dialog-title"></h2></div><button id="close-category-dialog" class="icon-button" type="button" aria-label="Close" data-i18n-aria="closeDialog">×</button></div>
+    <div id="category-transactions-list" class="category-transactions-list"></div>
+  </dialog>
   <div id="recovery-view" class="modal-backdrop hidden">
     <section class="recovery-card" role="dialog" aria-modal="true" aria-labelledby="recovery-title">
       <h2 id="recovery-title" data-i18n="chooseNewPassword">Choose a new password</h2>
