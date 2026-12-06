@@ -73,7 +73,7 @@ button { cursor: pointer; }
 }
 .auth-brand { margin-bottom: 24px; }
 .brand-mark { width: 70px; height: 46px; background: transparent; box-shadow: none; }
-.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
 .brand-mark.small { width: 52px; height: 34px; background: transparent; box-shadow: none; }
 .auth-card, .recovery-card {
   width: min(100%, 440px);
