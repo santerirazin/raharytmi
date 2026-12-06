@@ -22,6 +22,15 @@
   Object.assign(TEXTS.en, { transactions:"Transactions", recentTransactions:"Recent transactions", addTransactionManual:"Add a transaction manually", scanReceipt:"Scan a receipt", whenDidItHappen:"When did it happen?", howMuch:"How much was it?", whatWasItFor:"What was it for?", howDidYouPay:"How did you pay?", anythingToAdd:"Anything else?", payByCard:"Card", payByCash:"Cash", paymentMethod:"Payment", paymentUnknown:"Not specified", stepOf:"Step {step} of {total}", next:"Continue", back:"Back", saveTransaction:"Save transaction", closeDialog:"Close dialog", categoryTransactions:"Category transactions", noCategoryTransactions:"No transactions in this category yet.", today:"Today", chartBalance:"Balance", paymentColumnMissing:"Payment type saved with this transaction." });
   Object.assign(TEXTS.fi, { transactions:"Transaktiot", recentTransactions:"Viimeisimmät transaktiot", noTransactions:"Ei vielä transaktioita", addFirstTransaction:"Lisää ensimmäinen transaktio aloittaaksesi rahankäytön seurannan.", transactionCount:"{count} transaktiota", oneTransaction:"{count} transaktio", transactionAdded:"Transaktio lisätty.", transactionDeleted:"Transaktio poistettu.", saveTransactionFailed:"Transaktion tallentaminen epäonnistui.", addTransactionManual:"Lisää transaktio käsin", scanReceipt:"Skannaa kuitti", whenDidItHappen:"Milloin maksoit?", howMuch:"Kuinka paljon maksoit?", whatWasItFor:"Mihin ostos liittyi?", howDidYouPay:"Miten maksoit?", anythingToAdd:"Haluatko lisätä muistiinpanon?", payByCard:"Kortilla", payByCash:"Käteisellä", paymentMethod:"Maksutapa", paymentUnknown:"Ei ilmoitettu", stepOf:"Vaihe {step}/{total}", next:"Jatka", back:"Takaisin", saveTransaction:"Tallenna transaktio", closeDialog:"Sulje ikkuna", categoryTransactions:"Luokan transaktiot", noCategoryTransactions:"Tässä luokassa ei vielä ole transaktioita.", today:"Tänään", chartBalance:"Saldo", paymentColumnMissing:"Maksutapa tallennettiin transaktion yhteyteen." });
   Object.assign(TEXTS.sv, { transactions:"Transaktioner", recentTransactions:"Senaste transaktionerna", addTransactionManual:"Lägg till transaktion manuellt", scanReceipt:"Skanna kvitto", whenDidItHappen:"När hände det?", howMuch:"Hur mycket var det?", whatWasItFor:"Vad gällde köpet?", howDidYouPay:"Hur betalade du?", anythingToAdd:"Vill du lägga till en anteckning?", payByCard:"Kort", payByCash:"Kontant", paymentMethod:"Betalsätt", paymentUnknown:"Ej angivet", stepOf:"Steg {step} av {total}", next:"Fortsätt", back:"Tillbaka", saveTransaction:"Spara transaktion", closeDialog:"Stäng dialogrutan", categoryTransactions:"Transaktioner i kategorin", noCategoryTransactions:"Det finns inga transaktioner i den här kategorin ännu.", today:"I dag", chartBalance:"Saldo", paymentColumnMissing:"Betalsättet sparades tillsammans med transaktionen." });
+  Object.assign(TEXTS.en, { merchant:"Store / payee", whereBought:"Where did you shop?", merchantPlaceholder:"e.g. K-Market", profile:"Profile", displayName:"Display name", changePhoto:"Choose photo", removePhoto:"Remove photo", saveProfile:"Save profile", photoHint:"JPG, PNG or WebP, up to 5 MB.", profileSaved:"Profile saved.", profileSaveFailed:"Could not save your profile.", photoTooLarge:"Choose an image smaller than 5 MB.", photoTypeInvalid:"Choose a JPG, PNG or WebP image.", avatarRemoved:"Profile photo removed.", sendPasswordLink:"Send password reset link", accountSecurityHelp:"Manage your sign-in and password.", resetSent:"Password reset instructions sent. Check your email.", policies:"Policies", policiesHelp:"Read how your data is handled and the rules for using Raharytmi.", privacyPolicy:"Privacy policy", termsOfUse:"Terms of use", merchantColumnMissing:"Store saved with this transaction." });
+  Object.assign(TEXTS.fi, { merchant:"Kauppa tai maksun saaja", whereBought:"Missä asioit?", merchantPlaceholder:"esim. K-Market", profile:"Profiili", displayName:"Näyttönimi", changePhoto:"Valitse kuva", removePhoto:"Poista kuva", saveProfile:"Tallenna profiili", photoHint:"JPG, PNG tai WebP, enintään 5 Mt.", profileSaved:"Profiili tallennettu.", profileSaveFailed:"Profiilin tallentaminen epäonnistui.", photoTooLarge:"Valitse alle 5 Mt:n kuva.", photoTypeInvalid:"Valitse JPG-, PNG- tai WebP-kuva.", avatarRemoved:"Profiilikuva poistettu.", sendPasswordLink:"Lähetä salasanan palautuslinkki", accountSecurityHelp:"Hallinnoi kirjautumista ja salasanaa.", resetSent:"Salasanan palautusohjeet lähetettiin sähköpostiisi.", policies:"Käyttöehdot ja tietosuoja", policiesHelp:"Lue tietojesi käsittelystä ja Raharytmin käyttöehdoista.", privacyPolicy:"Tietosuojaseloste", termsOfUse:"Käyttöehdot", merchantColumnMissing:"Kauppa tallennettiin tapahtuman yhteyteen." });
+  Object.assign(TEXTS.sv, { merchant:"Butik eller mottagare", whereBought:"Var handlade du?", merchantPlaceholder:"t.ex. K-Market", profile:"Profil", displayName:"Visningsnamn", changePhoto:"Välj foto", removePhoto:"Ta bort foto", saveProfile:"Spara profil", photoHint:"JPG, PNG eller WebP, högst 5 MB.", profileSaved:"Profilen har sparats.", profileSaveFailed:"Det gick inte att spara profilen.", photoTooLarge:"Välj en bild som är mindre än 5 MB.", photoTypeInvalid:"Välj en JPG-, PNG- eller WebP-bild.", avatarRemoved:"Profilbilden har tagits bort.", sendPasswordLink:"Skicka länk för lösenordsåterställning", accountSecurityHelp:"Hantera inloggning och lösenord.", resetSent:"Instruktioner för återställning har skickats till din e-post.", policies:"Policyer", policiesHelp:"Läs om hur dina uppgifter hanteras och reglerna för Raharytmi.", privacyPolicy:"Integritetspolicy", termsOfUse:"Användarvillkor", merchantColumnMissing:"Butiken sparades tillsammans med transaktionen." });
+  Object.assign(TEXTS.en, { profileStorageSetup:"Run the latest Supabase migration to enable profile photos." });
+  Object.assign(TEXTS.fi, { profileStorageSetup:"Ota profiilikuvat käyttöön suorittamalla Supabasen uusin migraatio." });
+  Object.assign(TEXTS.sv, { profileStorageSetup:"Kör den senaste Supabase-migreringen för att aktivera profilbilder." });
+  Object.assign(TEXTS.en, { removePhotoConfirm:"Remove your profile photo? This also deletes its stored image." });
+  Object.assign(TEXTS.fi, { removePhotoConfirm:"Poistetaanko profiilikuva? Myös tallennettu kuvatiedosto poistetaan." });
+  Object.assign(TEXTS.sv, { removePhotoConfirm:"Ta bort profilbilden? Den sparade bildfilen tas också bort." });
   const LANGUAGE_KEY = "raharytmi-language";
   const THEME_KEY = "raharytmi-theme";
   const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
@@ -47,8 +56,12 @@
   let statsEnd = null;
   let selectedReceiptFile = null;
   let paymentMethodColumnAvailable = null;
+  let merchantColumnAvailable = null;
   let wizardStep = 0;
   let chartPoints = [];
+  let profilePhotoFile = null;
+  let profilePhotoPreviewUrl = null;
+  let policyView = "privacy";
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -72,6 +85,7 @@
   }
   function friendlyError(error, fallbackKey) {
     const message = String(error?.message || "").toLowerCase();
+    if (/bucket.*not found|storage.*not found/.test(message)) return t("profileStorageSetup");
     if (/invalid login credentials|invalid email or password/.test(message)) return t("invalidCredentials");
     if (/invalid email|email address.*invalid/.test(message)) return t("invalidEmail");
     if (/email not confirmed|email address not confirmed/.test(message)) return t("emailUnconfirmed");
@@ -173,11 +187,108 @@
     appView.classList.remove("hidden");
     $("#settings-email").textContent = session.user.email || t("account");
     try {
+      await renderProfile();
       await seedDefaultCategories();
       await refreshAll();
     } catch (error) {
       showMessage(friendlyError(error, "couldNotLoad"), "error");
     }
+  }
+
+  async function renderProfile() {
+    const metadata = session?.user?.user_metadata || {};
+    const name = metadata.display_name || metadata.full_name || "";
+    $("#profile-name").value = name;
+    const identity = name || session?.user?.email || "R";
+    $("#profile-avatar-initials").textContent = identity.trim().split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0].toLocaleUpperCase()).join("") || "R";
+    const path = metadata.avatar_path;
+    $("#remove-avatar").classList.toggle("hidden", !path);
+    if (!path) {
+      setProfileAvatar("");
+      return;
+    }
+    const { data, error } = await supabaseClient.storage.from("avatars").createSignedUrl(path, 60 * 60);
+    if (!error) setProfileAvatar(data.signedUrl);
+  }
+
+  function setProfileAvatar(url) {
+    const image = $("#profile-avatar-image");
+    image.classList.toggle("hidden", !url);
+    $("#profile-avatar-initials").classList.toggle("hidden", !!url);
+    if (url) image.src = url;
+    else image.removeAttribute("src");
+  }
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    const file = profilePhotoFile;
+    if (file && !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      $("#profile-message").textContent = t("photoTypeInvalid");
+      return;
+    }
+    if (file && file.size > 5 * 1024 * 1024) {
+      $("#profile-message").textContent = t("photoTooLarge");
+      return;
+    }
+    const button = $("#profile-form").querySelector("button[type=submit]");
+    button.disabled = true;
+    $("#profile-message").textContent = "";
+    const oldPath = session.user.user_metadata?.avatar_path || null;
+    let newPath = oldPath;
+    try {
+      if (file) {
+        const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+        newPath = `${userId()}/${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabaseClient.storage.from("avatars").upload(newPath, file, {
+          cacheControl: "3600", upsert: false, contentType: file.type
+        });
+        if (uploadError) throw uploadError;
+      }
+      const { data, error } = await supabaseClient.auth.updateUser({
+        data: { display_name: $("#profile-name").value.trim(), avatar_path: newPath }
+      });
+      if (error) {
+        if (file && newPath) await supabaseClient.storage.from("avatars").remove([newPath]);
+        throw error;
+      }
+      if (data.user) session = { ...session, user: data.user };
+      if (file && oldPath && oldPath !== newPath) await supabaseClient.storage.from("avatars").remove([oldPath]);
+      profilePhotoFile = null;
+      $("#profile-photo").value = "";
+      if (profilePhotoPreviewUrl) URL.revokeObjectURL(profilePhotoPreviewUrl);
+      profilePhotoPreviewUrl = null;
+      await renderProfile();
+      $("#profile-message").textContent = t("profileSaved");
+      $("#profile-message").classList.add("success");
+    } catch (error) {
+      $("#profile-message").textContent = friendlyError(error, "profileSaveFailed");
+      $("#profile-message").classList.remove("success");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function removeProfilePhoto() {
+    if (profilePhotoFile) {
+      profilePhotoFile = null;
+      $("#profile-photo").value = "";
+      if (profilePhotoPreviewUrl) URL.revokeObjectURL(profilePhotoPreviewUrl);
+      profilePhotoPreviewUrl = null;
+      await renderProfile();
+      return;
+    }
+    const oldPath = session?.user?.user_metadata?.avatar_path;
+    if (!oldPath || !window.confirm(t("removePhotoConfirm"))) return;
+    const { data, error } = await supabaseClient.auth.updateUser({ data: { avatar_path: null } });
+    if (error) {
+      $("#profile-message").textContent = friendlyError(error, "profileSaveFailed");
+      return;
+    }
+    if (data.user) session = { ...session, user: data.user };
+    await supabaseClient.storage.from("avatars").remove([oldPath]);
+    await renderProfile();
+    $("#profile-message").textContent = t("avatarRemoved");
+    $("#profile-message").classList.add("success");
   }
 
   async function seedDefaultCategories() {
@@ -190,21 +301,36 @@
 
   async function loadRows() {
     const [txResult, categoryResult, goalResult] = await Promise.all([
-      supabaseClient.from("transactions").select("id,transaction_date,kind,category,amount,note,receipt_path,payment_method,created_at")
-        .eq("user_id", userId()).order("transaction_date", { ascending: false }).order("created_at", { ascending: false }),
+      loadTransactionRows(),
       supabaseClient.from("categories").select("id,name").eq("user_id", userId()).order("name"),
       supabaseClient.from("goals").select("id,name,target,saved,created_at").eq("user_id", userId()).order("created_at", { ascending: false })
     ]);
-    let resolvedTxResult = txResult;
-    if (txResult.error && isMissingPaymentMethodColumn(txResult.error)) {
-      paymentMethodColumnAvailable = false;
-      resolvedTxResult = await supabaseClient.from("transactions").select("id,transaction_date,kind,category,amount,note,receipt_path,created_at")
-        .eq("user_id", userId()).order("transaction_date", { ascending: false }).order("created_at", { ascending: false });
-    } else if (!txResult.error) paymentMethodColumnAvailable = true;
-    for (const result of [resolvedTxResult, categoryResult, goalResult]) if (result.error) throw result.error;
-    transactions = (resolvedTxResult.data || []).map(decodeTransaction);
+    for (const result of [txResult, categoryResult, goalResult]) if (result.error) throw result.error;
+    transactions = (txResult.data || []).map(decodeTransaction);
     categories = categoryResult.data || [];
     goals = goalResult.data || [];
+  }
+
+  async function loadTransactionRows() {
+    const optionalColumns = [
+      ["payment_method", () => { paymentMethodColumnAvailable = false; }],
+      ["merchant", () => { merchantColumnAvailable = false; }]
+    ];
+    let columns = optionalColumns.filter(([name]) => (name === "payment_method" ? paymentMethodColumnAvailable : merchantColumnAvailable) !== false).map(([name]) => name);
+    while (true) {
+      const fields = ["id", "transaction_date", "kind", "category", "amount", "note", "receipt_path", ...columns, "created_at"].join(",");
+      const result = await supabaseClient.from("transactions").select(fields)
+        .eq("user_id", userId()).order("transaction_date", { ascending: false }).order("created_at", { ascending: false });
+      if (!result.error) {
+        if (columns.includes("payment_method")) paymentMethodColumnAvailable = true;
+        if (columns.includes("merchant")) merchantColumnAvailable = true;
+        return result;
+      }
+      const missing = optionalColumns.find(([name]) => columns.includes(name) && isMissingTransactionColumn(result.error, name));
+      if (!missing) return result;
+      missing[1]();
+      columns = columns.filter((name) => name !== missing[0]);
+    }
   }
 
   async function refreshAll() {
@@ -225,37 +351,51 @@
     if (categories.some((item) => item.name === previous)) select.value = previous;
   }
 
-  function isMissingPaymentMethodColumn(error) {
+  function isMissingTransactionColumn(error, column) {
     const text = `${error?.code || ""} ${error?.message || ""} ${error?.details || ""}`.toLowerCase();
-    return text.includes("payment_method") && (/column|schema cache|does not exist|not found/.test(text) || error?.code === "42703" || error?.code === "pgrst204");
+    return text.includes(column.toLowerCase()) && (/column|schema cache|does not exist|not found/.test(text) || error?.code === "42703" || error?.code === "pgrst204");
   }
 
   function decodeTransaction(tx) {
-    const note = String(tx.note || "");
-    const marker = note.match(/^\[\[raharytmi:payment=(card|cash)\]\](?:\r?\n)?/i);
-    const payment_method = tx.payment_method || (marker ? (marker[1].toLowerCase() === "cash" ? "Cash" : "Card") : null);
-    return { ...tx, payment_method, note: marker ? note.slice(marker[0].length) : note };
+    let note = String(tx.note || "");
+    let legacyPayment = null, legacyMerchant = "";
+    let marker;
+    while ((marker = note.match(/^\[\[raharytmi:(payment=(card|cash)|merchant=([^\]]*))\]\](?:\r?\n)?/i))) {
+      if (marker[2]) legacyPayment = marker[2].toLowerCase() === "cash" ? "Cash" : "Card";
+      if (marker[3]) {
+        try { legacyMerchant = decodeURIComponent(marker[3]); } catch { legacyMerchant = marker[3]; }
+      }
+      note = note.slice(marker[0].length);
+    }
+    return { ...tx, payment_method: tx.payment_method || legacyPayment, merchant: tx.merchant || legacyMerchant, note };
   }
 
-  function paymentTaggedNote(paymentMethod, note) {
-    return `[[raharytmi:payment=${paymentMethod.toLowerCase()}]]${note ? `\n${note}` : ""}`;
+  function transactionTaggedNote(row, note) {
+    const markers = [];
+    if (paymentMethodColumnAvailable === false && row.payment_method) markers.push(`[[raharytmi:payment=${row.payment_method.toLowerCase()}]]`);
+    if (merchantColumnAvailable === false && row.merchant) markers.push(`[[raharytmi:merchant=${encodeURIComponent(row.merchant)}]]`);
+    return markers.length ? `${markers.join("\n")}${note ? `\n${note}` : ""}` : note;
   }
 
   async function insertTransaction(row) {
     const table = supabaseClient.from("transactions");
-    if (paymentMethodColumnAvailable === false) {
-      const { payment_method: paymentMethod, ...legacyRow } = row;
-      return table.insert({ ...legacyRow, note: paymentTaggedNote(paymentMethod, row.note) });
+    const buildRow = () => {
+      const payload = { ...row, note: transactionTaggedNote(row, row.note) };
+      if (paymentMethodColumnAvailable === false) delete payload.payment_method;
+      if (merchantColumnAvailable === false) delete payload.merchant;
+      return payload;
+    };
+    let result = await table.insert(buildRow());
+    for (const [column, markMissing] of [["payment_method", () => { paymentMethodColumnAvailable = false; }], ["merchant", () => { merchantColumnAvailable = false; }]]) {
+      if (!result.error || !isMissingTransactionColumn(result.error, column)) continue;
+      markMissing();
+      result = await table.insert(buildRow());
     }
-    const result = await table.insert(row);
     if (!result.error) {
-      paymentMethodColumnAvailable = true;
-      return result;
+      if (paymentMethodColumnAvailable !== false) paymentMethodColumnAvailable = true;
+      if (merchantColumnAvailable !== false) merchantColumnAvailable = true;
     }
-    if (!isMissingPaymentMethodColumn(result.error)) return result;
-    paymentMethodColumnAvailable = false;
-    const { payment_method: paymentMethod, ...legacyRow } = row;
-    return table.insert({ ...legacyRow, note: paymentTaggedNote(paymentMethod, row.note) });
+    return result;
   }
 
   async function signedReceiptUrl(path) {
@@ -281,6 +421,7 @@
         <td>${escapeHtml(formatDate(tx.transaction_date))}</td>
         <td><span class="kind-pill ${income ? "income" : "expense"}">${income ? t("kindIncome") : t("kindExpense")}</span></td>
         <td>${escapeHtml(displayCategoryName(tx.category))}</td>
+        <td>${escapeHtml(tx.merchant || "—")}</td>
         <td><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span></td>
         <td class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</td>
         <td>${escapeHtml(tx.note || "—")}</td>
@@ -294,6 +435,7 @@
       return `<article class="transaction-card">
         <div class="transaction-card-top"><div><strong>${escapeHtml(displayCategoryName(tx.category))}</strong><span class="transaction-card-date">${escapeHtml(formatDate(tx.transaction_date))} · ${income ? t("kindIncome") : t("kindExpense")}</span></div><strong class="amount ${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</strong></div>
         <div class="transaction-card-meta"><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span>${signed ? `<a class="receipt-link" href="${escapeHtml(signed)}" target="_blank" rel="noopener">${t("open")}</a>` : ""}</div>
+        ${tx.merchant ? `<p class="transaction-card-merchant">${escapeHtml(tx.merchant)}</p>` : ""}
         ${tx.note ? `<p class="transaction-card-note">${escapeHtml(tx.note)}</p>` : ""}
         <button class="icon-button delete-transaction transaction-card-delete" data-id="${escapeHtml(tx.id)}" aria-label="${t("deleteTransaction")}">×</button>
       </article>`;
@@ -360,7 +502,7 @@
     } else {
       list.innerHTML = matches.map((tx) => {
         const income = tx.kind === "Income";
-        return `<article class="category-transaction-row"><div><strong class="${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</strong><span>${escapeHtml(formatDate(tx.transaction_date))} · ${income ? t("kindIncome") : t("kindExpense")}</span>${tx.note ? `<p>${escapeHtml(tx.note)}</p>` : ""}</div><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span></article>`;
+        return `<article class="category-transaction-row"><div><strong class="${income ? "positive" : "negative"}">${income ? "+" : "−"}${formatMoney(tx.amount)}</strong><span>${escapeHtml(formatDate(tx.transaction_date))} · ${income ? t("kindIncome") : t("kindExpense")}</span>${tx.merchant ? `<span>${escapeHtml(tx.merchant)}</span>` : ""}${tx.note ? `<p>${escapeHtml(tx.note)}</p>` : ""}</div><span class="payment-pill">${escapeHtml(paymentLabel(tx.payment_method))}</span></article>`;
       }).join("");
     }
     $("#category-transactions-dialog").showModal();
@@ -384,6 +526,7 @@
     form.reset();
     $("#tx-date").value = todayISO();
     $("#tx-kind").value = "Expense";
+    $("#tx-merchant").value = "";
     if (!preserveReceipt) {
       selectedReceiptFile = null;
       $("#tx-receipt").value = "";
@@ -650,7 +793,8 @@
         user_id: userId(), transaction_date: $("#tx-date").value,
         kind: $("#tx-kind").value, category: $("#tx-category").value,
         amount: Number($("#tx-amount").value), note: $("#tx-note").value.trim(),
-        payment_method: $("input[name='payment_method']:checked").value, receipt_path: receiptPath
+        payment_method: $("input[name='payment_method']:checked").value,
+        merchant: $("#tx-merchant").value.trim() || null, receipt_path: receiptPath
       };
       const { error } = await insertTransaction(row);
       if (error) throw error;
@@ -864,6 +1008,36 @@
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
       showAuthMessage(error ? friendlyError(error, "authFailed") : t("resetSent"), !error);
     });
+    $("#reset-password").addEventListener("click", async () => {
+      const email = session?.user?.email;
+      if (!email) return showMessage(t("enterEmail"), "error");
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
+      showMessage(error ? friendlyError(error, "authFailed") : t("resetSent"), error ? "error" : "success");
+    });
+    $("#profile-form").addEventListener("submit", saveProfile);
+    $("#choose-avatar").addEventListener("click", () => $("#profile-photo").click());
+    $("#profile-photo").addEventListener("change", (event) => {
+      $("#profile-message").classList.remove("success");
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        $("#profile-message").textContent = t("photoTypeInvalid");
+        event.target.value = "";
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        $("#profile-message").textContent = t("photoTooLarge");
+        event.target.value = "";
+        return;
+      }
+      profilePhotoFile = file;
+      if (profilePhotoPreviewUrl) URL.revokeObjectURL(profilePhotoPreviewUrl);
+      profilePhotoPreviewUrl = URL.createObjectURL(file);
+      setProfileAvatar(profilePhotoPreviewUrl);
+      $("#profile-message").textContent = "";
+    });
+    $("#remove-avatar").addEventListener("click", removeProfilePhoto);
+    $("#profile-avatar-image").addEventListener("error", () => setProfileAvatar(""));
     $("#sign-out").addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signOut();
       if (error) showMessage(friendlyError(error, "couldNotLoad"), "error");

@@ -7,11 +7,11 @@
   <title>Raharytmi</title>
   <link rel="icon" type="image/png" href="./icon.png?v=tx-wizard">
   <link rel="apple-touch-icon" href="./icon.png?v=tx-wizard">
-  <link rel="stylesheet" href="./styles.css?v=tx-wizard">
+  <link rel="stylesheet" href="./styles.css?v=account-policy">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="./config.js"></script>
-  <script src="./app.js?v=monotone-chart" defer></script>
+  <script src="./app.js?v=merchant-profile" defer></script>
 </head>
 <body>
   <div id="auth-view" class="auth-layout">
@@ -34,6 +34,7 @@
       <button id="auth-toggle" class="link-button full">Create an account</button>
       <button id="forgot-password" class="link-button full">Forgot password?</button>
       <p class="auth-footnote" data-i18n="authFootnote">Your data is private to your account and syncs across your devices.</p>
+      <nav class="policy-links auth-policy-links" aria-label="Policies"><a href="./policies.html#privacy" target="_blank" rel="noopener" data-i18n="privacyPolicy">Privacy policy</a><a href="./policies.html#terms" target="_blank" rel="noopener" data-i18n="termsOfUse">Terms of use</a></nav>
     </section>
     <p id="setup-warning" class="setup-warning hidden"></p>
   </div>
@@ -42,15 +43,15 @@
     <aside class="sidebar">
       <a class="sidebar-brand" href="#"><span class="brand-mark small" aria-hidden="true"><img src="./icon.png?v=e98488d" alt=""></span><span>Raharytmi</span></a>
       <nav id="main-nav" class="nav-list" aria-label="Main navigation" data-i18n-aria="mainNavigation">
-        <button class="nav-item active" data-tab="transactions"><span class="nav-icon">▤</span><span data-i18n="transactions">Transactions</span></button>
-        <button class="nav-item" data-tab="statistics"><span class="nav-icon">⌁</span><span data-i18n="statistics">Statistics</span></button>
-        <button class="nav-item" data-tab="categories"><span class="nav-icon">◫</span><span data-i18n="categories">Categories</span></button>
-        <button class="nav-item" data-tab="goals"><span class="nav-icon">◎</span><span data-i18n="savingsGoals">Savings goals</span></button>
-        <button class="nav-item" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
+        <button class="nav-item active" data-tab="transactions"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span data-i18n="transactions">Transactions</span></button>
+        <button class="nav-item" data-tab="statistics"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg></span><span data-i18n="statistics">Statistics</span></button>
+        <button class="nav-item" data-tab="categories"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 7 3-3h10l3 3v10l-3 3H7l-3-3z"/><circle cx="9" cy="9" r="1"/><path d="m8 16 3-3 2 2 3-4"/></svg></span><span data-i18n="categories">Categories</span></button>
+        <button class="nav-item" data-tab="goals"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><span data-i18n="savingsGoals">Savings goals</span></button>
+        <button class="nav-item" data-tab="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.8 3.1-2-.5a8 8 0 0 1-1.5.9l-.6 2h-3.6l-.6-2a8 8 0 0 1-1.5-.9l-2 .5-1.8-3.1 1-1.7A8 8 0 0 1 6 13l-2-.6V8.8L6 8.2a8 8 0 0 1 .8-1.5l-1-1.8 1.8-3.1 2 .5a8 8 0 0 1 1.5-.9l.6-2h3.6l.6 2a8 8 0 0 1 1.5.9l2-.5 1.8 3.1-1 1.8a8 8 0 0 1 .8 1.5l2 .6v3.6l-2 .6a8 8 0 0 1-.8 1.5z" transform="translate(0 1) scale(.92)"/></svg></span><span data-i18n="settings">Settings</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-note"><span class="privacy-dot"></span><span data-i18n="privateToAccount">Private to your account</span></div>
-        <button id="import-data" class="nav-item import-button" aria-label="Import local backup" title="Import local backup" data-i18n-aria="importBackup" data-i18n-title="importBackup"><span class="nav-icon">↥</span><span data-i18n="importBackup">Import local backup</span></button>
+        <button id="import-data" class="nav-item import-button" aria-label="Import local backup" title="Import local backup" data-i18n-aria="importBackup" data-i18n-title="importBackup"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 14v6h14v-6"/></svg></span><span data-i18n="importBackup">Import local backup</span></button>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
       </div>
     </aside>
@@ -60,7 +61,7 @@
       <header class="topbar">
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <h1 id="page-title">Transactions</h1>
-        <button class="button subtle settings-shortcut" type="button" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
+        <button class="button subtle settings-shortcut" type="button" data-tab="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.8 3.1-2-.5a8 8 0 0 1-1.5.9l-.6 2h-3.6l-.6-2a8 8 0 0 1-1.5-.9l-2 .5-1.8-3.1 1-1.7A8 8 0 0 1 6 13l-2-.6V8.8L6 8.2a8 8 0 0 1 .8-1.5l-1-1.8 1.8-3.1 2 .5a8 8 0 0 1 1.5-.9l.6-2h3.6l.6 2a8 8 0 0 1 1.5.9l2-.5 1.8 3.1-1 1.8a8 8 0 0 1 .8 1.5l2 .6v3.6l-2 .6a8 8 0 0 1-.8 1.5z" transform="translate(0 1) scale(.92)"/></svg></span><span data-i18n="settings">Settings</span></button>
       </header>
       <div id="app-message" class="app-message hidden" role="status" aria-live="polite"></div>
 
@@ -83,7 +84,7 @@
 
         <div class="panel table-panel">
           <div class="panel-heading table-heading"><div><h2 data-i18n="recentTransactions">Recent transactions</h2><p class="muted" data-i18n="latestActivity">Your latest activity across devices.</p></div><span id="transaction-count" class="count-pill">0</span></div>
-          <div class="table-scroll"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="type">Type</th><th data-i18n="category">Category</th><th data-i18n="paymentMethod">Payment</th><th data-i18n="amount">Amount</th><th data-i18n="note">Note</th><th data-i18n="receipt">Receipt</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+          <div class="table-scroll"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="type">Type</th><th data-i18n="category">Category</th><th data-i18n="merchant">Store</th><th data-i18n="paymentMethod">Payment</th><th data-i18n="amount">Amount</th><th data-i18n="note">Note</th><th data-i18n="receipt">Receipt</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
           <div id="transaction-cards" class="transaction-cards"></div>
           <div id="transactions-empty" class="empty-state hidden"><div class="empty-icon">↗</div><h3 data-i18n="noTransactions">No transactions yet</h3><p data-i18n="addFirstTransaction">Add your first transaction above to start tracking your money.</p></div>
         </div>
@@ -122,9 +123,17 @@
       <section id="tab-settings" class="tab-panel">
         <div class="panel settings-panel">
           <div class="panel-heading"><div><h2 data-i18n="settings">Settings</h2><p class="muted" data-i18n="settingsHelp">Manage your account and preferences.</p></div></div>
+          <section class="settings-section profile-settings">
+            <h3 data-i18n="profile">Profile</h3>
+            <form id="profile-form" class="profile-card">
+              <div class="profile-avatar" aria-label="Profile photo"><img id="profile-avatar-image" class="hidden" alt=""><span id="profile-avatar-initials">R</span></div>
+              <div class="profile-fields"><label><span data-i18n="displayName">Display name</span><input id="profile-name" type="text" maxlength="80" autocomplete="name"></label><p class="profile-email"><span data-i18n="emailAddress">Email address</span><strong id="settings-email"></strong></p><div class="profile-actions"><button id="choose-avatar" class="button subtle" type="button" data-i18n="changePhoto">Change photo</button><button id="remove-avatar" class="button subtle" type="button" data-i18n="removePhoto">Remove photo</button><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden></div><p class="muted small-text" data-i18n="photoHint">JPG, PNG or WebP, up to 5 MB.</p><button class="button primary" type="submit" data-i18n="saveProfile">Save profile</button><p id="profile-message" class="message" role="status" aria-live="polite"></p></div>
+            </form>
+          </section>
           <section class="settings-section">
             <h3 data-i18n="account">Account</h3>
-            <p class="settings-email" id="settings-email"></p>
+            <p class="muted" data-i18n="accountSecurityHelp">Manage your sign-in and password.</p>
+            <button id="reset-password" class="button subtle" type="button" data-i18n="sendPasswordLink">Send password reset link</button>
             <button id="sign-out" class="button subtle" data-i18n="signOut">Sign out</button>
           </section>
           <section class="settings-section">
@@ -134,6 +143,11 @@
           <section class="settings-section">
             <h3 data-i18n="language">Language</h3>
             <label class="settings-control"><span data-i18n="language">Language</span><select class="language-select" aria-label="Language"><option value="fi">Suomi</option><option value="sv">Svenska</option><option value="en">English</option></select></label>
+          </section>
+          <section class="settings-section policy-settings">
+            <h3 data-i18n="policies">Policies</h3>
+            <p class="muted" data-i18n="policiesHelp">Read how your data is handled and the rules for using Raharytmi.</p>
+            <nav class="policy-links"><a href="./policies.html#privacy" target="_blank" rel="noopener" data-i18n="privacyPolicy">Privacy policy</a><a href="./policies.html#terms" target="_blank" rel="noopener" data-i18n="termsOfUse">Terms of use</a></nav>
           </section>
         </div>
       </section>
@@ -150,8 +164,9 @@
       <section class="wizard-step" data-step="0"><h3 data-i18n="whenDidItHappen">When did it happen?</h3><label class="wizard-field"><span data-i18n="date">Date</span><input id="tx-date" type="date" required></label></section>
       <section class="wizard-step hidden" data-step="1"><h3 data-i18n="howMuch">How much was it?</h3><label class="wizard-field amount-field"><span data-i18n="amount">Amount</span><span class="amount-input-wrap"><input id="tx-amount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00"><span aria-hidden="true">€</span></span></label></section>
       <section class="wizard-step hidden" data-step="2"><h3 data-i18n="whatWasItFor">What was it for?</h3><label class="wizard-field"><span data-i18n="type">Type</span><select id="tx-kind"><option value="Expense" data-i18n="expense">Expense</option><option value="Income" data-i18n="income">Income</option></select></label><label class="wizard-field"><span data-i18n="category">Category</span><select id="tx-category" required></select></label></section>
-      <section class="wizard-step hidden" data-step="3"><h3 data-i18n="howDidYouPay">How did you pay?</h3><div class="payment-choices"><label class="payment-choice"><input type="radio" name="payment_method" value="Card" required><span class="payment-choice-icon" aria-hidden="true">▰</span><span data-i18n="payByCard">Card</span></label><label class="payment-choice"><input type="radio" name="payment_method" value="Cash" required><span class="payment-choice-icon" aria-hidden="true">◉</span><span data-i18n="payByCash">Cash</span></label></div></section>
-      <section class="wizard-step hidden" data-step="4"><h3 data-i18n="anythingToAdd">Anything else?</h3><label class="wizard-field"><span data-i18n="note">Note</span><input id="tx-note" type="text" maxlength="160" placeholder="Optional note" data-i18n-placeholder="optionalNote"></label></section>
+      <section class="wizard-step hidden" data-step="3"><h3 data-i18n="whereBought">Where did you buy it?</h3><label class="wizard-field"><span data-i18n="merchant">Store</span><input id="tx-merchant" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. K-Market" data-i18n-placeholder="merchantPlaceholder"></label></section>
+      <section class="wizard-step hidden" data-step="4"><h3 data-i18n="howDidYouPay">How did you pay?</h3><div class="payment-choices"><label class="payment-choice"><input type="radio" name="payment_method" value="Card" required><span class="payment-choice-icon" aria-hidden="true">▰</span><span data-i18n="payByCard">Card</span></label><label class="payment-choice"><input type="radio" name="payment_method" value="Cash" required><span class="payment-choice-icon" aria-hidden="true">◉</span><span data-i18n="payByCash">Cash</span></label></div></section>
+      <section class="wizard-step hidden" data-step="5"><h3 data-i18n="anythingToAdd">Anything else?</h3><label class="wizard-field"><span data-i18n="note">Note</span><input id="tx-note" type="text" maxlength="160" placeholder="Optional note" data-i18n-placeholder="optionalNote"></label></section>
       <footer class="wizard-actions"><button id="tx-step-back" class="button subtle" type="button" data-i18n="back">Back</button><button id="tx-step-next" class="button primary" type="button" data-i18n="next">Continue</button><button id="tx-step-save" class="button primary hidden" type="submit" data-i18n="saveTransaction">Save transaction</button></footer>
     </form>
   </dialog>

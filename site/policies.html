@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8ff">
+  <title>Raharytmi — Policies</title>
+  <link rel="stylesheet" href="./styles.css?v=policies">
+  <style>
+    .policy-shell{width:min(900px,100%);margin:0 auto;padding:24px 20px 56px}.policy-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 24px}.policy-brand{color:var(--ink);font-weight:700;text-decoration:none}.policy-tabs{display:flex;gap:8px;flex-wrap:wrap}.policy-tabs a,.policy-language{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}.policy-tabs a:hover{background:var(--blue-soft)}.policy-document{padding:clamp(22px,5vw,48px);border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}.policy-document h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}.policy-document h2{margin:28px 0 8px;font-size:18px}.policy-document p,.policy-document li{color:var(--muted);font-size:14px;line-height:1.75}.policy-document ul{padding-left:22px}.policy-notice{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--muted);font-size:13px;line-height:1.6}.policy-updated{margin:0 0 22px;color:var(--muted);font-size:13px}.policy-contact{font-weight:600;color:var(--blue-strong)}
+    @media(max-width:600px){.policy-shell{padding:12px 12px 32px}.policy-top{align-items:flex-start;flex-direction:column}.policy-document{padding:22px 18px}.policy-document h2{margin-top:23px}}
+  </style>
+</head>
+<body>
+  <main class="policy-shell">
+    <header class="policy-top"><a class="policy-brand" href="./index.html">Raharytmi</a><nav class="policy-tabs" aria-label="Policies"><a href="#privacy" data-policy-tab="privacy">Tietosuojaseloste / Privacy</a><a href="#terms" data-policy-tab="terms">Käyttöehdot / Terms</a><select id="policy-language" class="policy-language" aria-label="Language"><option value="fi">Suomi</option><option value="sv">Svenska</option><option value="en">English</option></select></nav></header>
+
+    <article id="privacy" class="policy-document" data-policy-section="privacy" lang="fi">
+      <h1>Tietosuojaseloste</h1><p class="policy-updated">Päivitetty 6.12.2026</p>
+      <p>Raharytmi auttaa seuraamaan henkilökohtaista taloutta. Tämä seloste kertoo, mitä tietoja palvelu käsittelee ja miten voit hallita niitä.</p>
+      <h2>Rekisterinpitäjä ja yhteys</h2><p>Palvelun rekisterinpitäjä on Santeri Razin. Tietosuojaa ja tietopyyntöjä koskevat yhteydenotot: <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+      <h2>Käsiteltävät tiedot ja käyttötarkoitus</h2><ul><li>Tilin sähköpostiosoite sekä kirjautumisen tekniset tiedot tilin luomiseen ja suojaamiseen.</li><li>Vapaaehtoinen näyttönimi ja profiilikuva.</li><li>Lisäämäsi tapahtumatiedot: päivämäärä, summa, luokka, kauppa tai maksun saaja, maksutapa, muistiinpanot ja kuitit.</li><li>Luokat ja säästötavoitteet, jotta sovellus voi näyttää seurannan eri laitteillasi.</li><li>Kieli- ja teemavalinta tallennetaan selaimen paikalliseen tallennustilaan.</li></ul>
+      <p>Tietoja käytetään kirjautumiseen, tietojesi näyttämiseen ja synkronointiin, kuitin liittämiseen sekä palvelun suojaamiseen. Emme käytä taloustietoja mainontaan, luottopäätöksiin tai profilointiin.</p>
+      <h2>Käsittelyn peruste ja vastaanottajat</h2><p>Käsittelemme tietoja palvelun tarjoamiseksi sekä tarvittaessa palvelun turvallisuuden ja väärinkäytösten ehkäisemiseksi. Supabase tarjoaa kirjautumisen, tietokannan ja yksityisen tiedostotallennuksen (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabasen tietosuojakäytäntö</a>); GitHub Pages toimittaa verkkosivun (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHubin tietosuojakäytäntö</a>). Inter-fontti ladataan Google Fontsista (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>) ja kuitintunnistuksen ohjelmakoodi jsDelivr-CDN:stä (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr</a>). Kuitin tekstintunnistus suoritetaan selaimessasi; tallennettava kuittikuva lähetetään Supabasen yksityiseen tallennukseen. Palveluntarjoajien käsittely voi sisältää verkkoselaimen teknisiä tietoja, kuten IP-osoitteen.</p>
+      <h2>Säilytys ja suojaus</h2><p>Tietosi säilyvät tililläsi, kunnes poistat yksittäisen tiedon tai pyydät tilin ja tietojen poistamista. Kuitin tallennettu tiedosto poistetaan, kun poistat siihen liittyvän tapahtuman. Poistettuja tietoja voi säilyä palveluntarjoajien varmuuskopioissa niiden tavanomaisen kierron ajan. Käytämme HTTPS-yhteyttä, tilikohtaisia käyttöoikeuksia ja Supabasen rivitason suojausta. Älä lisää muistiinpanoihin salasanoja tai korttinumeroita.</p>
+      <h2>Oikeutesi</h2><p>Sovelluksessa voit tarkastella ja muokata lisäämiäsi tietoja sekä pyytää niiden poistamista. Sovellettavan tietosuojalainsäädännön mukaan voit pyytää pääsyä tietoihin, niiden oikaisua, rajoittamista tai siirtoa sekä vastustaa käsittelyä. Voit tehdä pyynnön yllä olevaan sähköpostiosoitteeseen. Sinulla on myös oikeus tehdä valitus valvontaviranomaiselle, Suomessa <a href="https://tietosuoja.fi/" target="_blank" rel="noopener">Tietosuojavaltuutetun toimistolle</a>. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/" target="_blank" rel="noopener">EU:n yleinen tietosuoja-asetus</a></p>
+      <h2>Muutokset</h2><p>Voimme päivittää tätä selostetta palvelun tai tietojenkäsittelyn muuttuessa. Uusin versio julkaistaan tällä sivulla.</p>
+    </article>
+
+    <article id="privacy-sv" class="policy-document" data-policy-section="privacy" lang="sv" hidden>
+      <h1>Integritetspolicy</h1><p class="policy-updated">Uppdaterad 6.12.2026</p>
+      <p>Raharytmi hjälper dig att följa din privatekonomi. Här förklarar vi vilka uppgifter tjänsten behandlar och hur du kan hantera dem.</p>
+      <h2>Personuppgiftsansvarig och kontakt</h2><p>Personuppgiftsansvarig för tjänsten är Santeri Razin. Kontakta oss om integritet eller förfrågningar om dina uppgifter: <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+      <h2>Uppgifter och ändamål</h2><ul><li>Kontots e-postadress och tekniska inloggningsuppgifter för att skapa och skydda kontot.</li><li>Valfritt visningsnamn och profilbild.</li><li>Transaktioner du lägger in: datum, belopp, kategori, butik eller mottagare, betalningssätt, anteckningar och kvitton.</li><li>Kategorier och sparmål så att appen kan visa och synkronisera din översikt mellan dina enheter.</li><li>Språk och tema sparas i webbläsarens lokala lagring.</li></ul>
+      <p>Uppgifterna används för inloggning, visning och synkronisering, kvittohantering och säkerhet. Vi använder inte ekonomiska uppgifter för annonser, kreditbeslut eller profilering.</p>
+      <h2>Rättslig grund och mottagare</h2><p>Vi behandlar uppgifter för att tillhandahålla tjänsten och vid behov skydda den mot missbruk. Supabase tillhandahåller inloggning, databas och privat fillagring (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabases integritetspolicy</a>); GitHub Pages levererar webbplatsen (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHubs integritetspolicy</a>). Inter-typsnittet hämtas från Google Fonts (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>) och koden för kvittoläsning från jsDelivr CDN (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr</a>). Kvittoigenkänningen körs i din webbläsare; kvittobilden som sparas skickas till Supabases privata lagring. Leverantörer kan behandla tekniska webbläsaruppgifter, till exempel IP-adress.</p>
+      <h2>Lagring och skydd</h2><p>Uppgifterna finns kvar på ditt konto tills du tar bort enskilda uppgifter eller begär att kontot och uppgifterna raderas. En sparad kvittobild tas bort när du tar bort transaktionen den hör till. Raderade uppgifter kan finnas kvar i leverantörernas säkerhetskopior under deras normala rotationsperiod. Vi använder HTTPS, kontobaserade behörigheter och Supabases radnivåsäkerhet. Skriv inte lösenord eller kortnummer i anteckningar.</p>
+      <h2>Dina rättigheter</h2><p>I appen kan du visa och ändra uppgifter du har lagt in och begära radering. Enligt tillämplig dataskyddslagstiftning kan du begära tillgång, rättelse, begränsning eller överföring av uppgifter samt invända mot behandlingen. Skicka din begäran till e-postadressen ovan. Du kan också lämna klagomål till en dataskyddsmyndighet. Läs <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/" target="_blank" rel="noopener">EU:s dataskyddsförordning</a>.</p>
+      <h2>Ändringar</h2><p>Vi kan uppdatera policyn när tjänsten eller behandlingen ändras. Den senaste versionen finns på den här sidan.</p>
+    </article>
+
+    <article id="privacy-en" class="policy-document" data-policy-section="privacy" lang="en" hidden>
+      <h1>Privacy policy</h1><p class="policy-updated">Updated 6 December 2026</p>
+      <p>Raharytmi helps you track personal finances. This notice explains what information the service handles and how you can manage it.</p>
+      <h2>Controller and contact</h2><p>The service is operated by Santeri Razin, who is the data controller. For privacy questions or requests about your data, contact <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+      <h2>Information and purposes</h2><ul><li>Your account email and technical sign-in information to create and secure your account.</li><li>Your optional display name and profile photo.</li><li>Transactions you enter: date, amount, category, store or payee, payment method, notes and receipts.</li><li>Categories and savings goals so the app can show and sync your records across your devices.</li><li>Your language and theme preference, stored locally in your browser.</li></ul>
+      <p>We use this information to provide sign-in, display and sync your records, attach receipts and protect the service. We do not use financial records for advertising, credit decisions or profiling.</p>
+      <h2>Legal basis and recipients</h2><p>We process information to provide the service and, where needed, protect it against misuse. Supabase provides authentication, database and private file storage (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a>); GitHub Pages serves the website (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>). The Inter font is loaded from Google Fonts (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>), and receipt-reading code from jsDelivr CDN (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr</a>). Receipt text recognition runs in your browser; the receipt image you choose to save is uploaded to private Supabase storage. Providers may process technical browser information such as your IP address.</p>
+      <h2>Retention and security</h2><p>Your information remains in your account until you delete individual records or ask us to delete your account and data. A stored receipt image is removed when you delete its transaction. Deleted records may remain in provider backups for their normal rotation period. The service uses HTTPS, account-scoped access controls and Supabase row-level security. Do not put passwords or card numbers in notes.</p>
+      <h2>Your rights</h2><p>You can view and edit records you entered in the app and request their deletion. Depending on applicable data-protection law, you may also request access, correction, restriction or portability, and object to processing. Send requests to the email above. You may also complain to your data-protection authority. See the <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/" target="_blank" rel="noopener">EU General Data Protection Regulation</a>.</p>
+      <h2>Changes</h2><p>We may update this notice when the service or its data practices change. The latest version will be posted here.</p>
+    </article>
+
+    <article id="terms" class="policy-document" data-policy-section="terms" lang="fi" hidden>
+      <h1>Käyttöehdot</h1><p class="policy-updated">Päivitetty 6.12.2026</p>
+      <p>Käyttämällä Raharytmiä hyväksyt nämä ehdot. Jos et hyväksy niitä, älä käytä palvelua.</p>
+      <h2>Palvelun tarkoitus</h2><p>Raharytmi on henkilökohtainen budjetointi- ja seurantatyökalu. Se ei ole pankki, maksupalvelu eikä talous-, vero- tai sijoitusneuvontaa. Sovellus ei siirrä rahaa tai muodosta yhteyttä pankkitileihin. Tarkista tiedot itse ennen kuin teet taloudellisia päätöksiä.</p>
+      <h2>Tili ja käyttäjän vastuu</h2><p>Anna oikeat tilitiedot, suojaa kirjautumistietosi ja ilmoita väärinkäytöksistä. Olet vastuussa tililläsi tehdyistä kirjauksista ja siitä, että sinulla on oikeus tallentaa lisäämäsi tiedot ja kuitit. Älä lisää muiden henkilöiden tarpeettomia tietoja tai korttinumeroita.</p>
+      <h2>Tietojen tarkkuus ja kuitintunnistus</h2><p>Kaaviot, yhteenvetoluvut ja kuitista tunnistetut summat ovat apuvälineitä. Tekstintunnistus voi erehtyä. Tarkista ja korjaa merkinnät itse. Pidä omat varmuuskopiot tärkeistä tiedoista.</p>
+      <h2>Saatavuus ja muutokset</h2><p>Pyrimme pitämään palvelun toiminnassa ja tietosi suojattuina, mutta emme takaa keskeytyksetöntä saatavuutta tai virheetöntä toimintaa. Voimme muuttaa, keskeyttää tai lopettaa ominaisuuksia. Pakottava kuluttajansuoja ja muu sovellettava laki pysyvät voimassa.</p>
+      <h2>Yhteys</h2><p>Käyttöä tai ehtoja koskevat kysymykset: <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+    </article>
+
+    <article id="terms-sv" class="policy-document" data-policy-section="terms" lang="sv" hidden>
+      <h1>Användarvillkor</h1><p class="policy-updated">Uppdaterad 6.12.2026</p>
+      <p>Genom att använda Raharytmi godkänner du dessa villkor. Använd inte tjänsten om du inte godkänner dem.</p>
+      <h2>Tjänstens syfte</h2><p>Raharytmi är ett verktyg för personlig budgetering och uppföljning. Det är inte en bank, betaltjänst eller ekonomisk, skatte- eller investeringsrådgivning. Appen flyttar inte pengar och ansluter inte till bankkonton. Kontrollera uppgifterna själv innan du fattar ekonomiska beslut.</p>
+      <h2>Konto och ditt ansvar</h2><p>Ange korrekta kontouppgifter, skydda dina inloggningsuppgifter och meddela oss om missbruk. Du ansvarar för uppgifterna du lägger in och för att du har rätt att lagra dem och kvitton. Lägg inte in onödiga uppgifter om andra personer eller kortnummer.</p>
+      <h2>Uppgifternas riktighet och kvittoläsning</h2><p>Diagram, summeringar och belopp som läses från kvitton är hjälpmedel. Textigenkänningen kan göra fel. Kontrollera och rätta posterna själv. Spara egna säkerhetskopior av viktiga uppgifter.</p>
+      <h2>Tillgänglighet och ändringar</h2><p>Vi strävar efter att hålla tjänsten tillgänglig och skydda dina uppgifter, men garanterar inte oavbruten eller felfri drift. Vi kan ändra, pausa eller avsluta funktioner. Tvingande konsumentskydd och annan tillämplig lag gäller fortfarande.</p>
+      <h2>Kontakt</h2><p>Frågor om användningen eller villkoren: <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+    </article>
+
+    <article id="terms-en" class="policy-document" data-policy-section="terms" lang="en" hidden>
+      <h1>Terms of use</h1><p class="policy-updated">Updated 6 December 2026</p>
+      <p>By using Raharytmi, you agree to these terms. Do not use the service if you do not agree.</p>
+      <h2>What the service does</h2><p>Raharytmi is a personal budgeting and tracking tool. It is not a bank, payment service, or financial, tax or investment advice. The app does not move money or connect to bank accounts. Check your records before making financial decisions.</p>
+      <h2>Your account and responsibilities</h2><p>Provide accurate account details, protect your sign-in credentials and report suspected misuse. You are responsible for entries made in your account and for having the right to store the information and receipts you add. Avoid unnecessary information about other people and do not enter card numbers.</p>
+      <h2>Accuracy and receipt recognition</h2><p>Charts, summaries and amounts recognized from receipts are aids. Text recognition can be wrong. Review and correct entries yourself. Keep your own backups of information that matters to you.</p>
+      <h2>Availability and changes</h2><p>We aim to keep the service available and protect your information, but cannot promise uninterrupted or error-free operation. We may change, pause or discontinue features. Mandatory consumer protections and other applicable law continue to apply.</p>
+      <h2>Contact</h2><p>Questions about these terms or using the service: <a class="policy-contact" href="mailto:razinsanteri@gmail.com">razinsanteri@gmail.com</a>.</p>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const allowed = ["fi", "sv", "en"];
+      const select = document.querySelector("#policy-language");
+      const saved = localStorage.getItem("raharytmi-language");
+      const initial = allowed.includes(saved) ? saved : (navigator.language.startsWith("sv") ? "sv" : navigator.language.startsWith("en") ? "en" : "fi");
+      const render = (lang) => {
+        document.documentElement.lang = lang;
+        select.value = lang;
+        localStorage.setItem("raharytmi-language", lang);
+        const current = location.hash === "#terms" ? "terms" : "privacy";
+        document.querySelectorAll("[data-policy-section]").forEach((section) => { section.hidden = section.dataset.policySection !== current || section.lang !== lang; });
+        document.querySelectorAll("[data-policy-tab]").forEach((link) => { link.textContent = current === "privacy" ? (lang === "fi" ? (link.dataset.policyTab === "privacy" ? "Tietosuojaseloste" : "Käyttöehdot") : lang === "sv" ? (link.dataset.policyTab === "privacy" ? "Integritetspolicy" : "Användarvillkor") : (link.dataset.policyTab === "privacy" ? "Privacy policy" : "Terms of use")) : (lang === "fi" ? (link.dataset.policyTab === "privacy" ? "Tietosuojaseloste" : "Käyttöehdot") : lang === "sv" ? (link.dataset.policyTab === "privacy" ? "Integritetspolicy" : "Användarvillkor") : (link.dataset.policyTab === "privacy" ? "Privacy policy" : "Terms of use")); });
+        document.title = `Raharytmi — ${current === "privacy" ? (lang === "fi" ? "Tietosuoja" : lang === "sv" ? "Integritet" : "Privacy") : (lang === "fi" ? "Käyttöehdot" : lang === "sv" ? "Användarvillkor" : "Terms of use")}`;
+      };
+      select.addEventListener("change", () => render(select.value));
+      addEventListener("hashchange", () => render(select.value));
+      render(initial);
+    })();
+  </script>
+</body>
+</html>
