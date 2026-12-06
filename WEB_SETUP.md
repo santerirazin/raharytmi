@@ -1,11 +1,12 @@
-# Moneywise web app
+# Klippo web app
 
 This is the browser version of the personal finance tracker. GitHub Pages serves the static files in `site/`; Supabase Auth, Postgres, Row Level Security, and private Storage provide accounts and synchronized data.
 
 ## Set up Supabase
 
 1. Create a Supabase project.
-2. Open **SQL Editor**, paste in `supabase/schema.sql`, and run it. This creates the tables, per-account RLS policies, and a private receipt bucket.
+2. Open **SQL Editor**, paste in `supabase/schema.sql`, and run it. This creates the tables, per-account RLS policies, and private receipt and avatar buckets.
+   - If the project already uses the earlier schema, run `supabase/migrations/20261206_merchant_profile_avatars.sql` in the SQL Editor to add transaction stores and the private profile-photo bucket with per-user policies.
 3. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy `anon` key) into `site/config.js`.
    - The publishable/anon key is intended for a browser app. Keep the RLS policies enabled.
    - Never put a `service_role` or secret key in this website.
@@ -17,7 +18,7 @@ This is the browser version of the personal finance tracker. GitHub Pages serves
 1. Push this project to a GitHub repository on the `main` branch. Do not commit `moneywise-local-backup.json` or any private export file.
 2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
 3. The workflow at `.github/workflows/deploy-pages.yml` publishes the `site/` folder on pushes to `main`. If your default branch has a different name, update the workflow branch filter.
-4. Wait for the **Deploy Moneywise to GitHub Pages** workflow to finish. GitHub will show the website URL in **Settings → Pages**.
+4. Wait for the **Deploy Klippo to GitHub Pages** workflow to finish. GitHub will show the website URL in **Settings → Pages**.
 
 GitHub Pages is a public static host, so the app does not keep private user records in the website files. The browser connects to Supabase, and the RLS policies restrict each signed-in account to its own rows and receipt folder.
 
