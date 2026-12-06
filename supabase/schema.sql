@@ -10,10 +10,23 @@ create table if not exists public.transactions (
   category text not null,
   amount numeric(14, 2) not null check (amount > 0),
   note text not null default '',
+  payment_method text check (payment_method in ('Card', 'Cash')),
+  merchant text check (char_length(merchant) <= 120),
   receipt_path text,
   created_at timestamptz not null default now(),
   unique (user_id, legacy_id)
 );
+
+alter table public.transactions
+  add column if not exists payment_method text;
+alter table public.transactions
+  add column if not exists merchant text;
+
+alter table public.transactions
+  drop constraint if exists transactions_payment_method_check;
+alter table public.transactions
+  add constraint transactions_payment_method_check
+  check (payment_method in ('Card', 'Cash') or payment_method is null);
 
 create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),
@@ -73,6 +86,14 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', false, 5242880,
+        array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set
+  public = false,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
 drop policy if exists "Users read their own receipt files" on storage.objects;
 create policy "Users read their own receipt files" on storage.objects
   for select to authenticated
@@ -93,3 +114,24 @@ drop policy if exists "Users delete their own receipt files" on storage.objects;
 create policy "Users delete their own receipt files" on storage.objects
   for delete to authenticated
   using (bucket_id = 'receipts' and (storage.foldername(name))[1] = (select auth.uid()::text));
+
+drop policy if exists "Users read their own avatars" on storage.objects;
+create policy "Users read their own avatars" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid()::text));
+
+drop policy if exists "Users upload their own avatars" on storage.objects;
+create policy "Users upload their own avatars" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid()::text));
+
+drop policy if exists "Users update their own avatars" on storage.objects;
+create policy "Users update their own avatars" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid()::text))
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid()::text));
+
+drop policy if exists "Users delete their own avatars" on storage.objects;
+create policy "Users delete their own avatars" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid()::text));
