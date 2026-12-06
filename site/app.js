@@ -501,18 +501,57 @@
     }
     const traceSmoothBalance = () => {
       ctx.beginPath();
-      ctx.moveTo(x(0), y(data[0].value));
-      for (let index = 0; index < data.length - 1; index++) {
-        const previous = data[Math.max(0, index - 1)];
-        const current = data[index];
-        const next = data[index + 1];
-        const after = data[Math.min(data.length - 1, index + 2)];
-        const x0 = x(index), x1 = x(index + 1);
-        const y0 = y(current.value), y1 = y(next.value);
-        const dx = x1 - x0;
-        const control1Y = y0 + (y(next.value) - y(previous.value)) / 6;
-        const control2Y = y1 - (y(after.value) - y(current.value)) / 6;
-        ctx.bezierCurveTo(x0 + dx / 3, control1Y, x1 - dx / 3, control2Y, x1, y1);
+      const points = data.map((item, index) => ({ x: x(index), y: y(item.value) }));
+      ctx.moveTo(points[0].x, points[0].y);
+      if (points.length < 2) return;
+
+      const widths = points.slice(0, -1).map((point, index) => points[index + 1].x - point.x);
+      const slopes = points.slice(0, -1).map((point, index) => (points[index + 1].y - point.y) / widths[index]);
+      const tangents = Array(points.length).fill(0);
+      const endpointTangent = (h0, h1, d0, d1) => {
+        const tangent = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
+        if (Math.sign(tangent) !== Math.sign(d0)) return 0;
+        if (Math.sign(d0) !== Math.sign(d1) && Math.abs(tangent) > Math.abs(3 * d0)) return 3 * d0;
+        return tangent;
+      };
+
+      if (points.length === 2) {
+        tangents[0] = tangents[1] = slopes[0];
+      } else {
+        tangents[0] = endpointTangent(widths[0], widths[1], slopes[0], slopes[1]);
+        const last = points.length - 1;
+        tangents[last] = endpointTangent(widths[last - 1], widths[last - 2], slopes[last - 1], slopes[last - 2]);
+        for (let index = 1; index < last; index++) {
+          const before = slopes[index - 1], after = slopes[index];
+          if (before === 0 || after === 0 || Math.sign(before) !== Math.sign(after)) continue;
+          const hBefore = widths[index - 1], hAfter = widths[index];
+          const w1 = 2 * hAfter + hBefore, w2 = hAfter + 2 * hBefore;
+          tangents[index] = (w1 + w2) / (w1 / before + w2 / after);
+        }
+      }
+
+      for (let index = 0; index < slopes.length; index++) {
+        const slope = slopes[index];
+        if (slope === 0) {
+          tangents[index] = tangents[index + 1] = 0;
+          continue;
+        }
+        const alpha = tangents[index] / slope, beta = tangents[index + 1] / slope;
+        const magnitude = alpha * alpha + beta * beta;
+        if (magnitude > 9) {
+          const scale = 3 / Math.sqrt(magnitude);
+          tangents[index] = scale * alpha * slope;
+          tangents[index + 1] = scale * beta * slope;
+        }
+      }
+
+      for (let index = 0; index < points.length - 1; index++) {
+        const start = points[index], end = points[index + 1], width = widths[index];
+        ctx.bezierCurveTo(
+          start.x + width / 3, start.y + tangents[index] * width / 3,
+          end.x - width / 3, end.y - tangents[index + 1] * width / 3,
+          end.x, end.y
+        );
       }
     };
     traceSmoothBalance();
