@@ -16,9 +16,14 @@
   Object.assign(TEXTS.en, { categoryGroceries:"Groceries", categoryTransport:"Transport", categoryHousing:"Housing", categoryDining:"Dining", categoryHealth:"Health", categoryEntertainment:"Entertainment", categoryClothing:"Clothing", categorySubscriptions:"Subscriptions", categorySalary:"Salary", categoryOther:"Other", oneTransaction:"{count} transaction", mainNavigation:"Main navigation", invalidCredentials:"Email or password is incorrect.", invalidEmail:"Enter a valid email address.", emailUnconfirmed:"Confirm your email address before signing in.", emailRegistered:"An account with this email already exists.", weakPassword:"Choose a password with at least 8 characters.", networkError:"Could not connect. Check your internet connection and try again.", authFailed:"Could not complete the request.", categorySaveFailed:"Could not save this category.", goalSaveFailed:"Could not save this savings goal.", goalUpdateFailed:"Could not update this savings goal.", deleteFailed:"Could not delete this item.", invalidBackup:"This file is not a supported local backup." });
   Object.assign(TEXTS.fi, { categoryGroceries:"Ruokaostokset", categoryTransport:"Liikenne", categoryHousing:"Asuminen", categoryDining:"Ravintolat", categoryHealth:"Terveys", categoryEntertainment:"Viihde", categoryClothing:"Vaatteet", categorySubscriptions:"Tilaukset", categorySalary:"Palkka", categoryOther:"Muut", oneTransaction:"{count} tapahtuma", mainNavigation:"Päävalikko", invalidCredentials:"Sähköposti tai salasana on väärä.", invalidEmail:"Anna kelvollinen sähköpostiosoite.", emailUnconfirmed:"Vahvista sähköpostiosoitteesi ennen sisäänkirjautumista.", emailRegistered:"Tällä sähköpostiosoitteella on jo tili.", weakPassword:"Valitse vähintään 8 merkkiä pitkä salasana.", networkError:"Yhteyttä ei saatu. Tarkista internetyhteys ja yritä uudelleen.", authFailed:"Pyyntöä ei voitu käsitellä.", categorySaveFailed:"Luokan tallentaminen epäonnistui.", goalSaveFailed:"Säästötavoitteen tallentaminen epäonnistui.", goalUpdateFailed:"Säästötavoitteen päivittäminen epäonnistui.", deleteFailed:"Kohteen poistaminen epäonnistui.", invalidBackup:"Tiedosto ei ole tuettu paikallinen varmuuskopio." });
   Object.assign(TEXTS.sv, { categoryGroceries:"Matvaror", categoryTransport:"Transport", categoryHousing:"Boende", categoryDining:"Restaurang", categoryHealth:"Hälsa", categoryEntertainment:"Nöjen", categoryClothing:"Kläder", categorySubscriptions:"Abonnemang", categorySalary:"Lön", categoryOther:"Övrigt", oneTransaction:"{count} transaktion", mainNavigation:"Huvudmeny", invalidCredentials:"E-postadressen eller lösenordet är fel.", invalidEmail:"Ange en giltig e-postadress.", emailUnconfirmed:"Bekräfta din e-postadress innan du loggar in.", emailRegistered:"Det finns redan ett konto med den här e-postadressen.", weakPassword:"Välj ett lösenord med minst 8 tecken.", networkError:"Det gick inte att ansluta. Kontrollera internetanslutningen och försök igen.", authFailed:"Det gick inte att genomföra begäran.", categorySaveFailed:"Det gick inte att spara kategorin.", goalSaveFailed:"Det gick inte att spara sparmålet.", goalUpdateFailed:"Det gick inte att uppdatera sparmålet.", deleteFailed:"Det gick inte att ta bort objektet.", invalidBackup:"Filen är inte en lokal säkerhetskopia som stöds." });
+  Object.assign(TEXTS.en, { authTagline:"Your money, in rhythm", personalFinance:"Personal finance", settings:"Settings", settingsHelp:"Manage your account and preferences.", appearance:"Appearance", theme:"Theme", lightTheme:"Light", darkTheme:"Dark", openMenu:"Open menu", closeMenu:"Close menu" });
+  Object.assign(TEXTS.fi, { authTagline:"Rahasi omassa tahdissaan", personalFinance:"Henkilökohtainen talous", settings:"Asetukset", settingsHelp:"Hallinnoi tiliäsi ja asetuksiasi.", appearance:"Ulkoasu", theme:"Teema", lightTheme:"Vaalea", darkTheme:"Tumma", openMenu:"Avaa valikko", closeMenu:"Sulje valikko" });
+  Object.assign(TEXTS.sv, { authTagline:"Dina pengar i din takt", personalFinance:"Privatekonomi", settings:"Inställningar", settingsHelp:"Hantera ditt konto och dina inställningar.", appearance:"Utseende", theme:"Tema", lightTheme:"Ljust", darkTheme:"Mörkt", openMenu:"Öppna menyn", closeMenu:"Stäng menyn" });
   const LANGUAGE_KEY = "raharytmi-language";
+  const THEME_KEY = "raharytmi-theme";
   const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
   let language = TEXTS[savedLanguage] ? savedLanguage : (navigator.language.startsWith("fi") ? "fi" : navigator.language.startsWith("sv") ? "sv" : "en");
+  let theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   const LOCALES = { en: "en-GB", fi: "fi-FI", sv: "sv-SE" };
   const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), TEXTS[language]?.[key] || TEXTS.en[key] || key);
 
@@ -85,8 +90,9 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((element) => { element.setAttribute("aria-label", t(element.dataset.i18nAria)); });
     document.querySelectorAll("[data-i18n-title]").forEach((element) => { element.title = t(element.dataset.i18nTitle); });
     document.querySelectorAll(".language-select").forEach((select) => { select.value = language; select.setAttribute("aria-label", t("language")); });
+    updateMenuLabel();
     setAuthMode(authView.dataset.mode || "signin");
-    setTab(activeTab);
+    setTab(activeTab, false);
     if (session) {
       populateCategorySelect();
       renderTransactions();
@@ -95,6 +101,22 @@
       renderGoals();
       renderStatistics();
     }
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme;
+    const select = $("#theme-select");
+    if (select) select.value = theme;
+  }
+
+  function updateMenuLabel() {
+    const button = $("#menu-toggle");
+    const isOpen = matchMedia("(max-width: 760px)").matches
+      ? appView.classList.contains("sidebar-open")
+      : !appView.classList.contains("sidebar-collapsed");
+    button.setAttribute("aria-label", t(isOpen ? "closeMenu" : "openMenu"));
+    button.setAttribute("aria-expanded", String(isOpen));
+    $("#sidebar-scrim").setAttribute("aria-label", t("closeMenu"));
   }
 
   function changeLanguage(nextLanguage) {
@@ -143,7 +165,7 @@
     }
     authView.classList.add("hidden");
     appView.classList.remove("hidden");
-    $("#user-email").textContent = session.user.email || t("account");
+    $("#settings-email").textContent = session.user.email || t("account");
     try {
       await seedDefaultCategories();
       await refreshAll();
@@ -254,9 +276,10 @@
       return `<article class="goal-card">
         <div class="goal-top"><div><h3>${escapeHtml(goal.name)}</h3><span class="goal-values">${t("savedOf", { saved: formatMoney(goal.saved), target: formatMoney(goal.target) })}</span></div>
           <div class="goal-actions"><button class="button subtle compact add-to-goal" data-id="${escapeHtml(goal.id)}">${t("addSavings")}</button><button class="icon-button delete-goal" data-id="${escapeHtml(goal.id)}" aria-label="${t("deleteGoal")}">×</button></div></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-label"><span>${t("progressComplete", { pct })}</span><span>${t("toGo", { amount: formatMoney(Math.max(0, Number(goal.target) - Number(goal.saved)))})}</span></div>
+        <div class="progress-track"><div class="progress-fill ${pct >= 100 ? "complete" : ""}" data-progress="${pct}" style="width:0%"></div></div><div class="progress-label"><span>${t("progressComplete", { pct })}</span><span>${t("toGo", { amount: formatMoney(Math.max(0, Number(goal.target) - Number(goal.saved)))})}</span></div>
       </article>`;
     }).join("");
+    requestAnimationFrame(() => list.querySelectorAll(".progress-fill").forEach((fill) => { fill.style.width = `${fill.dataset.progress}%`; }));
   }
 
   function getStatsRange() {
@@ -305,7 +328,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     const width = rect.width, height = rect.height;
-    const left = 74, right = 12, top = 14, bottom = 28;
+    const left = 86, right = 12, top = 14, bottom = 30;
     const data = [];
     const day = new Date(`${from}T12:00:00`);
     const finish = new Date(`${to}T12:00:00`);
@@ -327,25 +350,42 @@
     min -= pad; max += pad;
     const x = (index) => left + (width - left - right) * (data.length === 1 ? .5 : index / (data.length - 1));
     const y = (value) => top + (height - top - bottom) * (1 - (value - min) / (max - min));
-    ctx.font = "10px DM Sans, sans-serif";
+    const styles = getComputedStyle(document.documentElement);
+    ctx.font = "11px Inter, sans-serif";
     ctx.textBaseline = "middle";
     for (let line = 0; line < 4; line++) {
       const val = min + (max - min) * line / 3;
       const py = y(val);
-      ctx.strokeStyle = "#edf0f5"; ctx.lineWidth = 1;
+      ctx.strokeStyle = styles.getPropertyValue("--chart-grid").trim(); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(width - right, py); ctx.stroke();
-      ctx.fillStyle = "#98a2b3"; ctx.textAlign = "right"; ctx.fillText(formatMoney(val), left - 8, py);
+      ctx.fillStyle = styles.getPropertyValue("--chart-label").trim(); ctx.textAlign = "right"; ctx.fillText(formatMoney(val), left - 8, py);
     }
-    ctx.beginPath();
-    data.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.value)) : ctx.moveTo(x(index), y(point.value)));
+    const traceSmoothBalance = () => {
+      ctx.beginPath();
+      ctx.moveTo(x(0), y(data[0].value));
+      for (let index = 0; index < data.length - 1; index++) {
+        const previous = data[Math.max(0, index - 1)];
+        const current = data[index];
+        const next = data[index + 1];
+        const after = data[Math.min(data.length - 1, index + 2)];
+        const x0 = x(index), x1 = x(index + 1);
+        const y0 = y(current.value), y1 = y(next.value);
+        const dx = x1 - x0;
+        const control1Y = y0 + (y(next.value) - y(previous.value)) / 6;
+        const control2Y = y1 - (y(after.value) - y(current.value)) / 6;
+        ctx.bezierCurveTo(x0 + dx / 3, control1Y, x1 - dx / 3, control2Y, x1, y1);
+      }
+    };
+    traceSmoothBalance();
     ctx.lineTo(x(data.length - 1), height - bottom); ctx.lineTo(x(0), height - bottom); ctx.closePath();
     const fill = ctx.createLinearGradient(0, top, 0, height - bottom);
-    fill.addColorStop(0, "rgba(245,158,11,.24)"); fill.addColorStop(1, "rgba(245,158,11,.01)");
+    fill.addColorStop(0, styles.getPropertyValue("--chart-fill").trim()); fill.addColorStop(1, "rgba(71,127,202,.01)");
     ctx.fillStyle = fill; ctx.fill();
-    ctx.beginPath();
-    data.forEach((point, index) => index ? ctx.lineTo(x(index), y(point.value)) : ctx.moveTo(x(index), y(point.value)));
-    ctx.strokeStyle = "#e89308"; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke();
-    ctx.fillStyle = "#98a2b3"; ctx.font = "9px DM Sans, sans-serif"; ctx.textAlign = "left";
+    traceSmoothBalance();
+    ctx.strokeStyle = styles.getPropertyValue("--chart-line").trim(); ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.fillStyle = styles.getPropertyValue("--chart-line").trim();
+    [0, data.length - 1].filter((index, position, indexes) => indexes.indexOf(index) === position).forEach((index) => { ctx.beginPath(); ctx.arc(x(index), y(data[index].value), 3.5, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = styles.getPropertyValue("--chart-label").trim(); ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "left";
     ctx.fillText(formatDate(from), left, height - 8); ctx.textAlign = "right"; ctx.fillText(formatDate(to), width - right, height - 8);
   }
 
@@ -574,18 +614,32 @@
     }
   }
 
-  function setTab(tab) {
+  function setTab(tab, shouldScroll = true) {
     activeTab = tab;
     document.querySelectorAll(".nav-item[data-tab]").forEach((item) => item.classList.toggle("active", item.dataset.tab === tab));
-    document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${tab}`));
-    $("#page-title").textContent = t(({ transactions: "transactions", statistics: "statistics", categories: "categories", goals: "savingsGoals" })[tab]);
+    $("#page-title").textContent = t(({ transactions: "transactions", statistics: "statistics", categories: "categories", goals: "savingsGoals", settings: "settings" })[tab]);
+    if (shouldScroll) document.querySelector(`#tab-${tab}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     if (tab === "statistics") renderStatistics();
+    if (matchMedia("(max-width: 760px)").matches) appView.classList.remove("sidebar-open");
+    updateMenuLabel();
   }
 
   function bindEvents() {
     document.querySelectorAll(".language-select").forEach((select) => {
       select.addEventListener("change", (event) => changeLanguage(event.target.value));
     });
+    applyTheme();
+    $("#theme-select").addEventListener("change", (event) => {
+      theme = event.target.value === "dark" ? "dark" : "light";
+      localStorage.setItem(THEME_KEY, theme);
+      applyTheme();
+    });
+    $("#menu-toggle").addEventListener("click", () => {
+      if (matchMedia("(max-width: 760px)").matches) appView.classList.toggle("sidebar-open");
+      else appView.classList.toggle("sidebar-collapsed");
+      updateMenuLabel();
+    });
+    $("#sidebar-scrim").addEventListener("click", () => { appView.classList.remove("sidebar-open"); updateMenuLabel(); });
     $("#auth-form").addEventListener("submit", handleAuth);
     $("#recovery-form").addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -623,6 +677,12 @@
       const button = event.target.closest("[data-tab]");
       if (button) setTab(button.dataset.tab);
     });
+    document.querySelector(".settings-shortcut").addEventListener("click", () => setTab("settings"));
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (current) setTab(current.target.id.replace("tab-", ""), false);
+    }, { rootMargin: "-120px 0px -65% 0px", threshold: 0 });
+    document.querySelectorAll(".tab-panel").forEach((section) => sectionObserver.observe(section));
     $("#transaction-form").addEventListener("submit", saveTransaction);
     const receiptInputs = [$("#tx-camera"), $("#tx-receipt")];
     receiptInputs.forEach((input) => {
@@ -672,6 +732,7 @@
 
   function initialize() {
     bindEvents();
+    applyTheme();
     applyLanguage();
     if (!configReady || !window.supabase?.createClient) {
       const warning = $("#setup-warning");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff3d6">
+  <meta name="theme-color" content="#f3f8ff">
   <title>Raharytmi</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,7 +19,7 @@
     </div>
     <label class="language-picker auth-language"><span class="sr-only" data-i18n="language">Language</span><select class="language-select" aria-label="Language"><option value="fi">Suomi</option><option value="sv">Svenska</option><option value="en">English</option></select></label>
     <section class="auth-card">
-      <p class="eyebrow" data-i18n="authTagline">YOUR MONEY, IN RHYTHM</p>
+      <p class="eyebrow" data-i18n="authTagline">Your money, in rhythm</p>
       <h1 id="auth-title">Welcome back</h1>
       <p id="auth-description" class="muted"></p>
       <form id="auth-form" class="stack">
@@ -44,6 +44,7 @@
         <button class="nav-item" data-tab="statistics"><span class="nav-icon">⌁</span><span data-i18n="statistics">Statistics</span></button>
         <button class="nav-item" data-tab="categories"><span class="nav-icon">◫</span><span data-i18n="categories">Categories</span></button>
         <button class="nav-item" data-tab="goals"><span class="nav-icon">◎</span><span data-i18n="savingsGoals">Savings goals</span></button>
+        <button class="nav-item" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-note"><span class="privacy-dot"></span><span data-i18n="privateToAccount">Private to your account</span></div>
@@ -51,12 +52,13 @@
         <input id="import-file" type="file" accept="application/json,.json" hidden>
       </div>
     </aside>
+    <button id="sidebar-scrim" class="sidebar-scrim" type="button" aria-label="Close menu" data-i18n-aria="closeMenu"></button>
 
     <main class="main-area">
       <header class="topbar">
-        <div><p class="eyebrow" data-i18n="personalFinance">PERSONAL FINANCE</p><h1 id="page-title">Transactions</h1></div>
-        <label class="language-picker"><span class="sr-only" data-i18n="language">Language</span><select class="language-select" aria-label="Language"><option value="fi">Suomi</option><option value="sv">Svenska</option><option value="en">English</option></select></label>
-        <div class="account-menu"><span id="user-email" class="account-email"></span><button id="sign-out" class="button subtle" data-i18n="signOut">Sign out</button></div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <h1 id="page-title">Transactions</h1>
+        <button class="button subtle settings-shortcut" type="button" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
       </header>
       <div id="app-message" class="app-message hidden" role="status" aria-live="polite"></div>
 
@@ -94,7 +96,7 @@
         </div>
       </section>
 
-      <section id="tab-statistics" class="tab-panel hidden">
+      <section id="tab-statistics" class="tab-panel">
         <div class="summary-grid stats-summary">
           <article class="summary-card"><span class="summary-label" data-i18n="balancePeriodEnd">Balance at period end</span><strong id="stats-balance">0.00</strong><span id="stats-period-label" class="summary-caption">Last 30 days</span></article>
           <article class="summary-card"><span class="summary-label" data-i18n="income">Income</span><strong id="stats-income" class="positive">0.00</strong><span class="summary-caption" data-i18n="selectedPeriod">Selected period</span></article>
@@ -107,7 +109,7 @@
         </div>
       </section>
 
-      <section id="tab-categories" class="tab-panel hidden">
+      <section id="tab-categories" class="tab-panel">
         <div class="panel">
           <div class="panel-heading"><div><h2 data-i18n="yourCategories">Your categories</h2><p class="muted" data-i18n="categoriesHelp">Use categories to understand where your money goes.</p></div></div>
           <form id="category-form" class="inline-form"><label class="grow"><span data-i18n="newCategory">New category</span><input id="category-name" type="text" maxlength="48" placeholder="e.g. Travel" data-i18n-placeholder="categoryPlaceholder" required></label><button class="button primary" type="submit" data-i18n="addCategory">Add category</button></form>
@@ -115,12 +117,31 @@
         </div>
       </section>
 
-      <section id="tab-goals" class="tab-panel hidden">
+      <section id="tab-goals" class="tab-panel">
         <div class="panel">
           <div class="panel-heading"><div><h2 data-i18n="savingsGoals">Savings goals</h2><p class="muted" data-i18n="goalsHelp">Make progress toward things that matter to you.</p></div></div>
           <form id="goal-form" class="inline-form goal-form"><label class="grow"><span data-i18n="goalName">Goal name</span><input id="goal-name" type="text" maxlength="80" placeholder="e.g. A summer trip" data-i18n-placeholder="goalPlaceholder" required></label><label><span data-i18n="targetAmount">Target amount</span><input id="goal-target" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><button class="button primary" type="submit" data-i18n="createGoal">Create goal</button></form>
           <div id="goal-list" class="goal-list"></div>
           <div id="goals-empty" class="empty-state hidden"><div class="empty-icon">◎</div><h3 data-i18n="noGoals">No savings goals yet</h3><p data-i18n="createGoalHelp">Create a goal and track your progress over time.</p></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel">
+        <div class="panel settings-panel">
+          <div class="panel-heading"><div><h2 data-i18n="settings">Settings</h2><p class="muted" data-i18n="settingsHelp">Manage your account and preferences.</p></div></div>
+          <section class="settings-section">
+            <h3 data-i18n="account">Account</h3>
+            <p class="settings-email" id="settings-email"></p>
+            <button id="sign-out" class="button subtle" data-i18n="signOut">Sign out</button>
+          </section>
+          <section class="settings-section">
+            <h3 data-i18n="appearance">Appearance</h3>
+            <label class="settings-control"><span data-i18n="theme">Theme</span><select id="theme-select"><option value="light" data-i18n="lightTheme">Light</option><option value="dark" data-i18n="darkTheme">Dark</option></select></label>
+          </section>
+          <section class="settings-section">
+            <h3 data-i18n="language">Language</h3>
+            <label class="settings-control"><span data-i18n="language">Language</span><select class="language-select" aria-label="Language"><option value="fi">Suomi</option><option value="sv">Svenska</option><option value="en">English</option></select></label>
+          </section>
         </div>
       </section>
     </main>
